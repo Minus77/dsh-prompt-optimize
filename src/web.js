@@ -308,7 +308,6 @@ window.__ModuleLoader__.load({
           "复制结果": "复制结果",
           "替换草稿": "替换草稿",
           "已替换草稿 · 9 秒内可撤销": "已替换草稿 · 9 秒内可撤销",
-          "发送": "发送",
           "停止": "停止",
           "重试": "重试",
           "撤销": "撤销",
@@ -555,7 +554,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Copy result",
           "替换草稿": "Replace draft",
           "已替换草稿 · 9 秒内可撤销": "Draft replaced · undo for 9s",
-          "发送": "Send",
           "停止": "Stop",
           "重试": "Retry",
           "撤销": "Undo",
@@ -802,7 +800,6 @@ window.__ModuleLoader__.load({
           "复制结果": "結果をコピー",
           "替换草稿": "下書きを置き換え",
           "已替换草稿 · 9 秒内可撤销": "下書きを置き換えました · 9 秒以内なら元に戻せます",
-          "发送": "送信",
           "停止": "停止",
           "重试": "再試行",
           "撤销": "元に戻す",
@@ -1049,7 +1046,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Copiar resultado",
           "替换草稿": "Reemplazar borrador",
           "已替换草稿 · 9 秒内可撤销": "Borrador reemplazado · deshacer en 9 s",
-          "发送": "Enviar",
           "停止": "Detener",
           "重试": "Reintentar",
           "撤销": "Deshacer",
@@ -1296,7 +1292,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Copier le résultat",
           "替换草稿": "Remplacer le brouillon",
           "已替换草稿 · 9 秒内可撤销": "Brouillon remplacé · annulation possible pendant 9 s",
-          "发送": "Envoyer",
           "停止": "Arrêter",
           "重试": "Réessayer",
           "撤销": "Annuler",
@@ -1543,7 +1538,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Ergebnis kopieren",
           "替换草稿": "Entwurf ersetzen",
           "已替换草稿 · 9 秒内可撤销": "Entwurf ersetzt · 9 Sekunden zum Rückgängigmachen",
-          "发送": "Senden",
           "停止": "Stoppen",
           "重试": "Erneut versuchen",
           "撤销": "Rückgängig",
@@ -1790,7 +1784,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Копировать результат",
           "替换草稿": "Заменить черновик",
           "已替换草稿 · 9 秒内可撤销": "Черновик заменён · отмена доступна 9 с",
-          "发送": "Отправить",
           "停止": "Остановить",
           "重试": "Повторить",
           "撤销": "Отменить",
@@ -2037,7 +2030,6 @@ window.__ModuleLoader__.load({
           "复制结果": "Copiar resultado",
           "替换草稿": "Substituir rascunho",
           "已替换草稿 · 9 秒内可撤销": "Rascunho substituído · desfazer em até 9 s",
-          "发送": "Enviar",
           "停止": "Parar",
           "重试": "Tentar novamente",
           "撤销": "Desfazer",
@@ -3018,7 +3010,7 @@ window.__ModuleLoader__.load({
       const [fidelity, setFidelity] = useState(null);
       const [editing, setEditing] = useState(null);
       const [historyQuery, setHistoryQuery] = useState("");
-      const [pendingEntry, setPendingEntry] = useState(null);
+      const [pendingEntries, setPendingEntries] = useState([]);
       const [autoRun, setAutoRun] = useState(readAutoRun);
       const [varValues, setVarValues] = useState({});
       const [usedSource, setUsedSource] = useState("");
@@ -3256,7 +3248,7 @@ window.__ModuleLoader__.load({
         if (!entry.rootId) entry.rootId = entry.id;
         if (storeRef.current.consent === "no") return;
         if (storeRef.current.consent === "unknown") {
-          setPendingEntry(entry);
+          setPendingEntries((previous) => [entry, ...previous].slice(0, HISTORY_MAX));
           return;
         }
         setStore((previous) => {
@@ -3502,6 +3494,7 @@ window.__ModuleLoader__.load({
         }
         setResult(next);
         setEditing(null);
+        setFidelity(null);
         setCheck(null);
         setCheckError("");
         setError("");
@@ -3606,6 +3599,7 @@ window.__ModuleLoader__.load({
         if (at < 0) return;
         const next = result.slice(0, at) + issue.replacement + result.slice(at + issue.quote.length);
         setResult(next);
+        setFidelity(null);
         setCheck((current) => (current
           ? { ...current, issues: current.issues.filter((row) => row.quote !== issue.quote), stale: true }
           : current));
@@ -3626,6 +3620,7 @@ window.__ModuleLoader__.load({
         if (applied === 0) return;
         setResult(next);
         setResultTab("result");
+        setFidelity(null);
         setCheck((current) => (current ? { ...current, issues: [], stale: true } : current));
         later(() => runCheck(next), 140);
       }
@@ -3671,19 +3666,18 @@ window.__ModuleLoader__.load({
       }
 
       function grantConsent() {
-        const pending = pendingEntry;
+        const pending = pendingEntries.slice().reverse();
         setStore((previous) => {
-          const next = pending
-            ? withEntry({ ...previous, consent: "yes" }, pending)
-            : { ...previous, consent: "yes" };
+          let next = { ...previous, consent: "yes" };
+          for (const entry of pending) next = withEntry(next, entry);
           persist(next);
           return next;
         });
-        setPendingEntry(null);
+        setPendingEntries([]);
       }
 
       function declineConsent() {
-        setPendingEntry(null);
+        setPendingEntries([]);
         setStore((previous) => {
           const next = { ...previous, consent: "no" };
           persist(next);
@@ -3881,6 +3875,7 @@ window.__ModuleLoader__.load({
         h("span", { className: "po-hint" }, `${T("原稿")} ${countChars(sourceNow)} ${T("字")} · ${T("只改你指出的地方")}`),
       ) : null;
 
+      const filledVariableText = vars ? filledVars() : "";
       const resultDiffStats = result ? analyzeChange(comparisonSource, result) : null;
       const resultDiffRows = result ? diffLines(comparisonSource, result) : [];
       const resultDiffPairs = pairDiffRows(resultDiffRows);
@@ -3967,8 +3962,8 @@ window.__ModuleLoader__.load({
             }, T("写回模板")),
             h(Button, {
               variant: "ghost",
-              disabled: typeof filledVars() !== "string" || filledVars().length === 0,
-              onClick: () => copy(filledVars(), "vars"),
+              disabled: filledVariableText.length === 0,
+              onClick: () => copy(filledVariableText, "vars"),
             }, T(copied === "vars" ? "已复制" : "复制填充")),
           ),
           h("div", { className: "po-chips" },
@@ -4189,6 +4184,7 @@ window.__ModuleLoader__.load({
                   style: { minHeight: 34, maxHeight: 34 },
                   value: historyQuery,
                   placeholder: T("搜索历史"),
+                  "aria-label": T("搜索历史"),
                   onChange: (event) => setHistoryQuery(event.target.value),
                 }),
                 historyEntries.length > 0
