@@ -45,144 +45,176 @@ window.__ModuleLoader__.load({
     const STYLE_ID = "dsh-prompt-optimize-style";
 
     const CSS = `
-.po-seat{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap;transition:background .12s ease,color .12s ease,border-color .12s ease}
+.po-seat{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap;transition:background .12s ease,color .12s ease,border-color .12s ease}
 .po-seat:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 .po-seat[data-open="true"]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l3)}
 .po-seat[disabled]{opacity:.55;cursor:default}
-.po-dot{width:6px;height:6px;border-radius:999px;background:var(--dsw-alias-brand-primary);animation:po-pulse 1.1s ease-in-out infinite}
-.po-panel{position:fixed;z-index:1200;display:flex;flex-direction:column;min-height:180px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:14px;box-shadow:0 18px 48px rgba(0,0,0,.18),0 2px 8px rgba(0,0,0,.08);overflow:hidden;font:inherit;animation:po-in .14s ease-out}
-@keyframes po-in{from{opacity:0;transform:translateY(4px) scale(.995)}to{opacity:1;transform:none}}
+.po-dot{width:6px;height:6px;border-radius:999px;background:var(--dsw-alias-brand-primary);animation:po-pulse 1.1s ease-in-out infinite;flex:none}
+.po-panel{position:fixed;z-index:1200;display:flex;flex-direction:column;min-height:220px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2);border-radius:16px;box-shadow:0 24px 64px rgba(0,0,0,.16),0 2px 8px rgba(0,0,0,.06);overflow:hidden;font:inherit;font-size:13px;animation:po-in .16s ease-out}
+.po-panel:focus,.po-panel:focus-visible{outline:none}
+@keyframes po-in{from{opacity:0;transform:translateY(5px) scale(.997)}to{opacity:1;transform:none}}
 @keyframes po-pulse{0%,100%{opacity:1}50%{opacity:.35}}
-@keyframes po-spin{to{transform:rotate(360deg)}}
-.po-head{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px 0 12px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none}
-.po-title{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.01em;min-width:0}
+@keyframes po-blink{50%{opacity:0}}
+@keyframes po-undo{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.po-head{display:flex;align-items:center;gap:10px;min-height:56px;padding:0 12px 0 18px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none}
+.po-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:650;letter-spacing:-.01em;min-width:0}
 .po-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po-status{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}
 .po-count{font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary);border:1px solid var(--dsw-alias-border-l1);border-radius:999px;padding:1px 7px}
-.po-spacer{flex:1}
-.po-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.po-spacer{flex:1;min-width:8px}
+.po-iconbtn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);cursor:pointer;flex:none}
 .po-iconbtn:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 .po-iconbtn[disabled]{opacity:.4;cursor:default}
 .po-iconbtn[data-active="true"]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
-.po-toolbar{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none}
+.po-context{display:flex;align-items:center;gap:8px;padding:10px 18px;border-bottom:1px solid var(--dsw-alias-border-l1);flex:none;flex-wrap:wrap}
 .po-tabs{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:9px;background:var(--dsw-alias-interactive-bg-hover);flex:none}
-.po-tab{height:24px;padding:0 10px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-.po-tab[aria-selected="true"]{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px rgba(0,0,0,.10)}
+.po-tab{height:28px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;cursor:pointer;white-space:nowrap}
+.po-tab[aria-selected="true"]{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.10)}
 .po-tab[disabled]{opacity:.5;cursor:default}
-.po-pick{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 8px;margin-left:auto;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12px;cursor:pointer;max-width:190px}
+.po-pick{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:12.5px;cursor:pointer;max-width:230px}
 .po-pick:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}
 .po-pick span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.po-body{flex:1;min-height:0;overflow:auto;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
-.po-body > *{flex:none}
-.po-note{font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-tertiary);margin:0}
-.po-banner{display:flex;align-items:flex-start;gap:7px;padding:8px 10px;border-radius:9px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error) 8%,transparent);color:var(--dsw-alias-state-error);font-size:12px;line-height:1.5}
-.po-card{border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1);overflow:hidden}
-.po-cardhead{display:flex;align-items:center;gap:6px;padding:7px 9px;min-height:34px}
-.po-cardtitle{font-size:12px;font-weight:600;color:var(--dsw-alias-label-primary);display:flex;align-items:center;gap:6px;min-width:0;flex:none}
+.po-body{flex:1;min-height:0;overflow:auto;padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px;scrollbar-width:thin;scrollbar-color:var(--dsw-alias-border-l2) transparent}
+.po-body>*{flex:none}
+.po-note{font-size:12px;line-height:1.6;color:var(--dsw-alias-label-tertiary);margin:0}
+.po-banner{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error) 8%,transparent);color:var(--dsw-alias-state-error);font-size:12.5px;line-height:1.55}
+.po-card{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden}
+.po-cardhead{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:42px}
+.po-cardtitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary);display:flex;align-items:center;gap:6px;min-width:0;flex:none}
 .po-cardtitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.po-meta{font-size:11px;color:var(--dsw-alias-label-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.po-chip{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 7px;border-radius:999px;font-size:11px;line-height:1;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);white-space:nowrap}
+.po-meta{font-size:12px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po-meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--dsw-alias-label-tertiary);margin:0}
+.po-meta-row b{font-weight:500;color:var(--dsw-alias-label-secondary)}
+.po-chip{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;font-size:11.5px;line-height:1;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);white-space:nowrap}
 .po-chip[data-tone="warn"]{color:var(--dsw-alias-state-business-primary);background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 10%,transparent)}
-.po-text{margin:0;padding:0 10px 10px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.62;color:var(--dsw-alias-label-primary);font-family:inherit}
-.po-rich{padding:0 10px 10px;font-size:12.5px;line-height:1.62;color:var(--dsw-alias-label-primary)}
-.po-rich p{margin:0 0 6px;white-space:pre-wrap;word-break:break-word}
+.po-text{margin:0;white-space:pre-wrap;word-break:break-word;font-size:14px;line-height:1.8;color:var(--dsw-alias-label-primary);font-family:inherit}
+.po-rich{font-size:14px;line-height:1.8;color:var(--dsw-alias-label-primary)}
+.po-rich p{margin:0 0 8px;white-space:pre-wrap;word-break:break-word}
 .po-rich p:last-child{margin-bottom:0}
-.po-rich h3,.po-rich h4,.po-rich h5,.po-rich h6{margin:9px 0 4px;font-size:12.5px;font-weight:600;line-height:1.45}
+.po-rich h3,.po-rich h4,.po-rich h5,.po-rich h6{margin:16px 0 5px;font-size:14px;font-weight:650;line-height:1.5}
 .po-rich h3:first-child,.po-rich h4:first-child,.po-rich h5:first-child{margin-top:0}
-.po-rich ul,.po-rich ol{margin:0 0 6px;padding-left:18px}
-.po-rich li{margin:2px 0;white-space:pre-wrap;word-break:break-word}
-.po-rich strong{font-weight:600}
+.po-rich ul,.po-rich ol{margin:0 0 8px;padding-left:21px}
+.po-rich li{margin:3px 0;white-space:pre-wrap;word-break:break-word}
+.po-rich strong{font-weight:650}
 .po-rich code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92em;padding:1px 4px;border-radius:4px;background:var(--dsw-alias-interactive-bg-hover)}
-.po-rich hr{border:0;border-top:1px solid var(--dsw-alias-border-l1);margin:9px 0}
-.po-text[data-muted="true"]{color:var(--dsw-alias-label-secondary)}
+.po-rich hr{border:0;border-top:1px solid var(--dsw-alias-border-l1);margin:12px 0}
+.po-text[data-muted="true"]{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.7}
 .po-caret{display:inline-block;width:2px;height:1em;margin-left:1px;vertical-align:-2px;background:var(--dsw-alias-brand-primary);animation:po-blink 1s step-end infinite}
-@keyframes po-blink{50%{opacity:0}}
-.po-field{display:flex;flex-direction:column;gap:5px}
-.po-label{font-size:11.5px;font-weight:500;color:var(--dsw-alias-label-secondary)}
-.po-input{width:100%;box-sizing:border-box;min-height:56px;max-height:160px;resize:vertical;padding:8px 9px;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;line-height:1.5;outline:none}
+.po-field{display:flex;flex-direction:column;gap:6px}
+.po-label{font-size:12.5px;font-weight:500;color:var(--dsw-alias-label-secondary)}
+.po-input{width:100%;box-sizing:border-box;min-height:64px;max-height:180px;resize:vertical;padding:10px 11px;border:1px solid var(--dsw-alias-border-l2);border-radius:9px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13.5px;line-height:1.55;outline:none}
 .po-input:focus{border-color:var(--dsw-alias-brand-primary)}
 .po-input::placeholder{color:var(--dsw-alias-label-tertiary)}
-.po-hint{font-size:11px;color:var(--dsw-alias-label-tertiary)}
-.po-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:26px 16px;text-align:center}
+.po-hint{font-size:12px;color:var(--dsw-alias-label-tertiary)}
+.po-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:34px 18px;text-align:center}
 .po-empty svg{color:var(--dsw-alias-label-tertiary);opacity:.8}
-.po-empty strong{font-size:12.5px;font-weight:600;color:var(--dsw-alias-label-secondary)}
-.po-empty p{margin:0;font-size:11.5px;line-height:1.55;color:var(--dsw-alias-label-tertiary);max-width:300px}
-.po-foot{display:flex;align-items:center;gap:6px;padding:8px 10px;border-top:1px solid var(--dsw-alias-border-l1);flex:none;flex-wrap:wrap}
+.po-empty strong{font-size:13.5px;font-weight:600;color:var(--dsw-alias-label-secondary)}
+.po-empty p{margin:0;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-tertiary);max-width:340px}
+.po-foot{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--dsw-alias-border-l1);flex:none;background:var(--dsw-alias-bg-layer-1)}
 .po-foot .po-meta{flex:1;min-width:80px}
-.po-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 11px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.po-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border:1px solid var(--dsw-alias-border-l2);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap}
 .po-btn:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .po-btn[disabled]{opacity:.45;cursor:default;background:transparent}
-.po-btn[data-variant="primary"]{background:var(--dsw-alias-button-primary-fill);border-color:transparent;color:var(--dsw-alias-label-primary-foreground,#fff)}
+.po-btn[data-variant="primary"]{background:var(--dsw-alias-button-primary-fill);border-color:transparent;color:var(--dsw-alias-label-primary-foreground,#fff);font-weight:600;padding:0 16px}
 .po-btn[data-variant="primary"]:hover{background:var(--dsw-alias-button-primary-hover,var(--dsw-alias-button-primary-fill));opacity:.92}
 .po-btn[data-variant="ghost"]{border-color:transparent;color:var(--dsw-alias-label-secondary)}
 .po-btn[data-variant="ghost"]:hover{color:var(--dsw-alias-label-primary)}
-.po-menu{position:absolute;z-index:1300;min-width:250px;max-width:min(360px,calc(100vw - 32px));max-height:320px;overflow:auto;padding:5px;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);box-shadow:0 14px 36px rgba(0,0,0,.18);animation:po-in .12s ease-out}
-.po-menugroup{padding:6px 8px 3px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary)}
-.po-menuitem{display:flex;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;padding:7px 8px;border:0;border-radius:7px;background:transparent;text-align:left;color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer}
+.po-menu{position:absolute;z-index:1300;min-width:260px;max-width:min(380px,calc(100vw - 32px));max-height:340px;overflow:auto;padding:6px;border:1px solid var(--dsw-alias-border-l2);border-radius:10px;background:var(--dsw-alias-bg-layer-1);box-shadow:0 14px 36px rgba(0,0,0,.18);animation:po-in .12s ease-out}
+.po-menugroup{padding:7px 9px 4px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary)}
+.po-menuitem{display:flex;align-items:flex-start;gap:8px;width:100%;box-sizing:border-box;padding:8px 9px;border:0;border-radius:7px;background:transparent;text-align:left;color:var(--dsw-alias-label-primary);font:inherit;cursor:pointer}
 .po-menuitem:hover{background:var(--dsw-alias-interactive-bg-hover)}
 .po-menuitem[data-checked="true"]{background:var(--dsw-alias-interactive-bg-hover)}
 .po-menuitem .po-mi{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.po-menuitem strong{font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px}
-.po-menuitem small{font-size:11px;line-height:1.4;color:var(--dsw-alias-label-tertiary);white-space:normal}
-.po-menucheck{flex:none;width:14px;color:var(--dsw-alias-brand-primary);margin-top:2px}
-.po-diff{border-top:1px solid var(--dsw-alias-border-l1);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.55}
-.po-row{display:flex;gap:8px;padding:1px 10px;white-space:pre-wrap;word-break:break-word}
-.po-row[data-t="add"]{background:color-mix(in srgb,var(--dsw-alias-state-success) 11%,transparent)}
-.po-row[data-t="del"]{background:color-mix(in srgb,var(--dsw-alias-state-error) 10%,transparent)}
-.po-row[data-t="gap"]{color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover);font-family:inherit;font-size:10.5px;padding:2px 10px}
-.po-sign{flex:none;width:10px;color:var(--dsw-alias-label-tertiary);user-select:none}
-.po-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--dsw-alias-border-l1);border-top:1px solid var(--dsw-alias-border-l1)}
+.po-menuitem strong{font-size:13px;font-weight:600;display:flex;align-items:center;gap:5px}
+.po-menuitem small{font-size:11.5px;line-height:1.45;color:var(--dsw-alias-label-tertiary);white-space:normal}
+.po-menucheck{flex:none;width:14px;color:var(--dsw-alias-brand-primary);margin-top:3px}
+.po-viewtabs{display:inline-flex;align-items:center;gap:2px;margin:0 0 10px}
+.po-viewtab{height:28px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-tertiary);font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.po-viewtab[aria-selected="true"]{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font-weight:600}
+.po-diff{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;overflow:hidden;font-size:13px;line-height:1.72;background:var(--dsw-alias-bg-layer-1)}
+.po-row{display:grid;grid-template-columns:30px minmax(0,1fr);padding:2px 12px 2px 0;border-bottom:1px solid color-mix(in srgb,var(--dsw-alias-border-l1) 55%,transparent)}
+.po-row:last-child{border-bottom:0}
+.po-row[data-t="add"]{background:color-mix(in srgb,var(--dsw-alias-state-success) 10%,transparent)}
+.po-row[data-t="del"]{background:color-mix(in srgb,var(--dsw-alias-state-error) 9%,transparent)}
+.po-row[data-t="gap"]{color:var(--dsw-alias-label-tertiary);background:var(--dsw-alias-interactive-bg-hover);font-size:11.5px;padding:3px 12px 3px 0}
+.po-sign{text-align:center;color:var(--dsw-alias-label-tertiary);user-select:none;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.po-row[data-t="add"] .po-sign{color:var(--dsw-alias-state-success)}
+.po-row[data-t="del"] .po-sign{color:var(--dsw-alias-state-error)}
+.po-rowtext{white-space:pre-wrap;word-break:break-word;min-width:0}
+.po-hl-add{background:color-mix(in srgb,var(--dsw-alias-state-success) 24%,transparent);color:inherit;border-radius:3px;padding:0 1px;font-weight:500}
+.po-hl-del{background:color-mix(in srgb,var(--dsw-alias-state-error) 20%,transparent);color:inherit;border-radius:3px;padding:0 1px;text-decoration:line-through}
+.po-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-interactive-bg-hover);border-radius:10px;font-size:12.5px;color:var(--dsw-alias-label-secondary)}
+.po-summary b{color:var(--dsw-alias-label-primary);font-weight:650}
+.po-summary .po-seg{margin-left:auto}
+.po-cols{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--dsw-alias-border-l1);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;overflow:hidden}
 .po-col{background:var(--dsw-alias-bg-layer-1);min-width:0}
-.po-colhead{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;font-size:11px;font-weight:600;color:var(--dsw-alias-label-secondary);border-bottom:1px solid var(--dsw-alias-border-l1)}
-.po-col .po-text{max-height:min(46vh,420px);overflow:auto;padding:8px 9px;font-size:12px}
-.po-history{display:flex;flex-direction:column;gap:6px}
-.po-hrow{border:1px solid var(--dsw-alias-border-l1);border-radius:9px;overflow:hidden}
-.po-hhead{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;padding:8px 9px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.po-colhead{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary);border-bottom:1px solid var(--dsw-alias-border-l1);gap:8px}
+.po-col .po-text,.po-col .po-rich{max-height:min(46vh,420px);overflow:auto;padding:10px 12px;font-size:13px}
+.po-history{display:flex;flex-direction:column;gap:7px}
+.po-hrow{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;overflow:hidden}
+.po-hhead{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;padding:10px 12px;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .po-hhead:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.po-hmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.po-hline{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--dsw-alias-label-tertiary)}
-.po-hsnippet{font-size:12px;color:var(--dsw-alias-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.po-ver{flex:none;font-size:10.5px;font-weight:600;color:var(--dsw-alias-label-secondary);border:1px solid var(--dsw-alias-border-l1);border-radius:5px;padding:1px 4px}
-.po-hbody{border-top:1px solid var(--dsw-alias-border-l1);padding:8px 9px;display:flex;flex-direction:column;gap:7px}
-.po-hblock{display:flex;flex-direction:column;gap:3px}
+.po-hmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.po-hline{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--dsw-alias-label-tertiary)}
+.po-hsnippet{font-size:13px;color:var(--dsw-alias-label-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po-ver{flex:none;font-size:11px;font-weight:600;color:var(--dsw-alias-label-secondary);border:1px solid var(--dsw-alias-border-l1);border-radius:5px;padding:1px 5px}
+.po-hbody{border-top:1px solid var(--dsw-alias-border-l1);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.po-hblock{display:flex;flex-direction:column;gap:4px}
 .po-hblock label{font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--dsw-alias-label-tertiary)}
-.po-hblock p{margin:0;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-secondary);white-space:pre-wrap;max-height:88px;overflow:auto}
-.po-hactions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.po-chips{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 10px}
-.po-varchip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-interactive-bg-hover);font-size:11px;max-width:100%}
+.po-hblock p{margin:0;font-size:12.5px;line-height:1.55;color:var(--dsw-alias-label-secondary);white-space:pre-wrap;max-height:120px;overflow:auto}
+.po-hactions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.po-chips{display:flex;flex-wrap:wrap;gap:6px}
+.po-varchip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-interactive-bg-hover);font-size:12px;max-width:100%}
 .po-varchip code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dsw-alias-brand-primary)}
-.po-varchip em{font-style:normal;color:var(--dsw-alias-label-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
-.po-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:var(--dsw-alias-interactive-bg-hover)}
-.po-toast{position:fixed;z-index:1400;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:12px;color:var(--dsw-alias-label-primary);animation:po-in .14s ease-out}
-.po-toast button{height:24px;padding:0 9px;border:0;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer}
-.po-toast button:hover{background:var(--dsw-alias-interactive-bg-active)}
-.po-vtabs{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:var(--dsw-alias-interactive-bg-hover);flex:none}
-.po-vtab{height:22px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:11px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
+.po-varchip em{font-style:normal;color:var(--dsw-alias-label-tertiary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px}
+.po-seg{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:8px;background:var(--dsw-alias-interactive-bg-hover);flex:none}
+.po-vtab{height:24px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:4px}
 .po-vtab[aria-selected="true"]{background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);box-shadow:0 1px 2px rgba(0,0,0,.10)}
-.po-vtab b{font-weight:700}
-.po-check{padding:0 0 2px}
-.po-scoreline{display:flex;align-items:baseline;gap:6px;padding:2px 10px 0}
-.po-score{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.1;color:var(--dsw-alias-label-primary)}
-.po-score small{font-size:11px;font-weight:500;color:var(--dsw-alias-label-tertiary);margin-left:2px}
-.po-dims{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;padding:8px 10px}
-.po-dim{display:flex;flex-direction:column;gap:3px;min-width:0}
-.po-dimhead{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:var(--dsw-alias-label-secondary);gap:6px}
+.po-check{padding:0}
+.po-scoreboard{display:flex;align-items:center;gap:22px;padding:4px 0 18px}
+.po-ring{position:relative;width:104px;height:104px;flex:none}
+.po-ring svg{transform:rotate(-90deg);display:block}
+.po-ring .po-ringnum{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.po-ring .po-ringnum b{font-size:30px;line-height:1;letter-spacing:-.03em;font-weight:700}
+.po-ring .po-ringnum span{font-size:11px;color:var(--dsw-alias-label-tertiary);margin-top:3px}
+.po-scorecopy{min-width:0}
+.po-scorecopy h3{margin:0 0 6px;font-size:15px;line-height:1.45;font-weight:650}
+.po-scorecopy p{margin:0;font-size:13px;line-height:1.7;color:var(--dsw-alias-label-secondary)}
+.po-scorecopy .po-note{margin-top:8px}
+.po-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 22px;padding:18px 0;border-top:1px solid var(--dsw-alias-border-l1);border-bottom:1px solid var(--dsw-alias-border-l1)}
+.po-dim{display:flex;flex-direction:column;gap:7px;min-width:0}
+.po-dimhead{display:flex;align-items:baseline;justify-content:space-between;font-size:12.5px;color:var(--dsw-alias-label-secondary);gap:6px}
+.po-dimhead b{font-size:12.5px;color:var(--dsw-alias-label-primary);font-weight:650}
 .po-dimhead span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.po-bar{height:4px;border-radius:999px;background:var(--dsw-alias-interactive-bg-hover);overflow:hidden}
+.po-bar{height:6px;border-radius:999px;background:var(--dsw-alias-interactive-bg-hover);overflow:hidden}
 .po-bar i{display:block;height:100%;border-radius:999px;background:var(--dsw-alias-brand-primary)}
 .po-bar[data-tone="low"] i{background:var(--dsw-alias-state-error)}
 .po-bar[data-tone="mid"] i{background:var(--dsw-alias-state-business-primary)}
-.po-issues{display:flex;flex-direction:column;border-top:1px solid var(--dsw-alias-border-l1)}
-.po-issue{padding:8px 10px;display:flex;flex-direction:column;gap:4px;border-bottom:1px solid var(--dsw-alias-border-l1)}
-.po-issue:last-child{border-bottom:0}
-.po-issuehead{display:flex;align-items:center;gap:6px;min-width:0}
-.po-issuehead strong{font-size:12px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.po-sev{flex:none;font-size:10px;font-weight:600;padding:1px 6px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary)}
+.po-issues-head{display:flex;align-items:center;gap:8px;margin:18px 0 2px}
+.po-issues-head h3{margin:0;font-size:14px;font-weight:650}
+.po-issues-head span{font-size:12px;color:var(--dsw-alias-label-tertiary)}
+.po-issues{display:flex;flex-direction:column;gap:10px;padding:10px 0 0}
+.po-issue{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:5px}
+.po-issuehead{display:flex;align-items:center;gap:8px;min-width:0}
+.po-issuehead strong{font-size:13px;font-weight:600;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po-sev{flex:none;font-size:11px;font-weight:650;padding:2px 7px;border-radius:999px;border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-secondary);line-height:1.5}
 .po-sev[data-sev="high"]{color:var(--dsw-alias-state-error);border-color:color-mix(in srgb,var(--dsw-alias-state-error) 40%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error) 8%,transparent)}
 .po-sev[data-sev="medium"]{color:var(--dsw-alias-state-business-primary);border-color:color-mix(in srgb,var(--dsw-alias-state-business-primary) 40%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 8%,transparent)}
-.po-quote{margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;line-height:1.5;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);border-radius:6px;padding:4px 6px;white-space:pre-wrap;word-break:break-word;max-height:86px;overflow:auto}
-.po-fix{margin:0;font-size:11.5px;line-height:1.5;color:var(--dsw-alias-label-primary)}
-.po-fix small{display:block;font-size:10.5px;color:var(--dsw-alias-label-tertiary);margin-top:2px}
-@media (prefers-reduced-motion:reduce){.po-panel,.po-menu,.po-toast{animation:none}.po-dot,.po-caret{animation:none}}
+.po-quote{margin:6px 0 2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);border-radius:6px;padding:7px 9px;white-space:pre-wrap;word-break:break-word;max-height:110px;overflow:auto}
+.po-fix{margin:0;font-size:12.5px;line-height:1.65;color:var(--dsw-alias-label-primary)}
+.po-fix small{display:block;font-size:11.5px;color:var(--dsw-alias-label-tertiary);margin-top:3px}
+.po-toast{position:fixed;z-index:1400;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:12.5px;color:var(--dsw-alias-label-primary);animation:po-in .14s ease-out}
+.po-toast button{height:26px;padding:0 9px;border:0;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer}
+.po-toast button:hover{background:var(--dsw-alias-interactive-bg-active)}
+.po-undo{position:fixed;z-index:1400;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));box-sizing:border-box;overflow:hidden;border-radius:11px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 12px 32px rgba(0,0,0,.16);animation:po-in .14s ease-out}
+.po-undo-main{display:flex;align-items:center;gap:10px;padding:10px 12px 11px}
+.po-undo-main span{font-size:12.5px;color:var(--dsw-alias-label-primary);flex:1;min-width:0}
+.po-undo-main button{height:28px;padding:0 10px;border:0;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.po-undo-main button:hover{background:var(--dsw-alias-interactive-bg-active)}
+.po-undo-bar{height:3px;background:var(--dsw-alias-brand-primary);transform-origin:left center;animation:po-undo 9s linear forwards}
+.po-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (max-width:640px){.po-panel{border-radius:12px}.po-head{padding:0 8px 0 14px}.po-context{padding:8px 14px}.po-body{padding:14px 14px 18px}.po-foot{padding:10px 14px}.po-scoreboard{gap:14px}.po-ring{width:86px;height:86px}.po-ring svg{width:86px;height:86px}.po-dims{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.po-cols{grid-template-columns:1fr}.po-diff{font-size:12.5px}.po-row{grid-template-columns:24px minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.po-panel,.po-menu,.po-toast,.po-undo{animation:none}.po-dot,.po-caret{animation:none}.po-undo-bar{animation:none;transform:scaleX(1);opacity:.35}}
 `;
 
     function ensureStyle() {
@@ -452,6 +484,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "写成带说话方式与判断习惯的人格文件。",
           "你要的是一个有脾气、有取舍的长期搭档。": "你要的是一个有脾气、有取舍的长期搭档。",
           "语气、原则、会做与不会做写得具体。": "语气、原则、会做与不会做写得具体。",
+          "继续修改": "继续修改",
+          "优化草稿": "优化草稿",
+          "已生成": "已生成",
+          "检查": "检查",
+          "检查中…": "检查中…",
+          "结果": "结果",
+          "差异": "差异",
+          "只看改动": "只看改动",
+          "显示全文": "显示全文",
+          "正在检查…": "正在检查…",
+          "检查结果": "检查结果",
+          "已修改": "已修改",
+          "分数已过期": "分数已过期",
+          "已应用修改，等待重新检查": "已应用修改，等待重新检查",
+          "可应用的修改": "可应用的修改",
+          "开始检查": "开始检查",
+          "应用全部": "应用全部",
+          "查看结果": "查看结果",
+          "确认替换": "确认替换",
+          "审阅改动": "审阅改动",
+          "检查提示词": "检查提示词",
+          "检查没有完成": "检查没有完成",
+          "只检查，不改动输入框。": "只检查，不改动输入框。",
+          "这版提示词已经检查完。": "这版提示词已经检查完。",
+          "换一版": "换一版",
+          "还没有检查": "还没有检查",
+          "检查只读，不改动输入框。": "检查只读，不改动输入框。",
+          "重新检查": "重新检查",
       },
       en: {
           "提示词优化": "Prompt optimizer",
@@ -655,6 +715,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Write a persona file with a voice and a set of judgment habits.",
           "你要的是一个有脾气、有取舍的长期搭档。": "You want a long-lived partner with a voice and opinions.",
           "语气、原则、会做与不会做写得具体。": "Concrete tone, principles, and what it will refuse.",
+          "继续修改": "Continue editing",
+          "优化草稿": "Optimize draft",
+          "已生成": "Generated",
+          "检查": "Check",
+          "检查中…": "Checking…",
+          "结果": "Result",
+          "差异": "Diff",
+          "只看改动": "Changes only",
+          "显示全文": "Show all",
+          "正在检查…": "Checking…",
+          "检查结果": "Check result",
+          "已修改": "Edited",
+          "分数已过期": "Score is stale",
+          "已应用修改，等待重新检查": "Fixes applied, rechecking",
+          "可应用的修改": "Fixes",
+          "开始检查": "Run check",
+          "应用全部": "Apply all",
+          "查看结果": "View result",
+          "确认替换": "Confirm replace",
+          "审阅改动": "Review changes",
+          "检查提示词": "Check prompt",
+          "检查没有完成": "Check did not finish",
+          "只检查，不改动输入框。": "Read-only. The composer is not changed.",
+          "这版提示词已经检查完。": "This prompt has been checked.",
+          "换一版": "Another take",
+          "还没有检查": "Not checked yet",
+          "检查只读，不改动输入框。": "Read-only. The composer is not changed.",
+          "重新检查": "Recheck",
       },
       ja: {
           "提示词优化": "プロンプト最適化",
@@ -858,6 +946,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "話し方と判断の癖を備えたペルソナファイルとして書きます。",
           "你要的是一个有脾气、有取舍的长期搭档。": "好みと取捨選択を持つ、長く付き合える相棒が欲しい場合。",
           "语气、原则、会做与不会做写得具体。": "口調・原則・やること／やらないことを具体的に書きます。",
+          "继续修改": "編集を続ける",
+          "优化草稿": "下書きを最適化",
+          "已生成": "生成済み",
+          "检查": "チェック",
+          "检查中…": "チェック中…",
+          "结果": "結果",
+          "差异": "差分",
+          "只看改动": "変更のみ",
+          "显示全文": "全文表示",
+          "正在检查…": "チェック中…",
+          "检查结果": "チェック結果",
+          "已修改": "変更済み",
+          "分数已过期": "スコアは古い",
+          "已应用修改，等待重新检查": "修正を適用しました。再チェック中",
+          "可应用的修改": "適用できる修正",
+          "开始检查": "チェックを開始",
+          "应用全部": "すべて適用",
+          "查看结果": "結果を見る",
+          "确认替换": "置換を確定",
+          "审阅改动": "変更を確認",
+          "检查提示词": "プロンプトをチェック",
+          "检查没有完成": "チェックが完了しませんでした",
+          "只检查，不改动输入框。": "チェックのみ。入力欄は変更しません。",
+          "这版提示词已经检查完。": "このプロンプトはチェック済みです。",
+          "换一版": "別案",
+          "还没有检查": "まだチェックしていません",
+          "检查只读，不改动输入框。": "チェックのみ。入力欄は変更しません。",
+          "重新检查": "再チェック",
       },
       es: {
           "提示词优化": "Optimizador de prompts",
@@ -1061,6 +1177,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Escribe un archivo de personalidad con una voz y unos hábitos de criterio.",
           "你要的是一个有脾气、有取舍的长期搭档。": "Quieres un compañero de largo plazo con carácter y criterio.",
           "语气、原则、会做与不会做写得具体。": "Tono, principios y límites concretos sobre lo que hará y lo que no.",
+          "继续修改": "Seguir editando",
+          "优化草稿": "Optimizar borrador",
+          "已生成": "Generado",
+          "检查": "Revisar",
+          "检查中…": "Revisando…",
+          "结果": "Resultado",
+          "差异": "Diferencias",
+          "只看改动": "Solo cambios",
+          "显示全文": "Mostrar todo",
+          "正在检查…": "Revisando…",
+          "检查结果": "Resultado de la revisión",
+          "已修改": "Modificado",
+          "分数已过期": "Puntuación desactualizada",
+          "已应用修改，等待重新检查": "Cambios aplicados, revisando",
+          "可应用的修改": "Cambios aplicables",
+          "开始检查": "Iniciar revisión",
+          "应用全部": "Aplicar todo",
+          "查看结果": "Ver resultado",
+          "确认替换": "Confirmar reemplazo",
+          "审阅改动": "Revisar cambios",
+          "检查提示词": "Revisar prompt",
+          "检查没有完成": "La revisión no terminó",
+          "只检查，不改动输入框。": "Solo revisa. No cambia el borrador.",
+          "这版提示词已经检查完。": "Este prompt ya se revisó.",
+          "换一版": "Otra versión",
+          "还没有检查": "Sin revisar",
+          "检查只读，不改动输入框。": "Solo revisa. No cambia el borrador.",
+          "重新检查": "Revisar de nuevo",
       },
       fr: {
           "提示词优化": "Optimiseur de prompts",
@@ -1264,6 +1408,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Rédige un fichier de persona décrivant sa façon de parler et ses réflexes de jugement.",
           "你要的是一个有脾气、有取舍的长期搭档。": "Vous voulez un partenaire durable, avec du caractère et des partis pris.",
           "语气、原则、会做与不会做写得具体。": "Ton, principes, ce qu'il fait et ce qu'il refuse : tout est explicite.",
+          "继续修改": "Continuer à modifier",
+          "优化草稿": "Optimiser le brouillon",
+          "已生成": "Généré",
+          "检查": "Vérifier",
+          "检查中…": "Vérification…",
+          "结果": "Résultat",
+          "差异": "Différences",
+          "只看改动": "Modifications seulement",
+          "显示全文": "Tout afficher",
+          "正在检查…": "Vérification…",
+          "检查结果": "Résultat de la vérification",
+          "已修改": "Modifié",
+          "分数已过期": "Score obsolète",
+          "已应用修改，等待重新检查": "Modifications appliquées, nouvelle vérification",
+          "可应用的修改": "Modifications applicables",
+          "开始检查": "Lancer la vérification",
+          "应用全部": "Tout appliquer",
+          "查看结果": "Voir le résultat",
+          "确认替换": "Confirmer le remplacement",
+          "审阅改动": "Examiner les changements",
+          "检查提示词": "Vérifier le prompt",
+          "检查没有完成": "La vérification n'a pas abouti",
+          "只检查，不改动输入框。": "Lecture seule. Le brouillon n'est pas modifié.",
+          "这版提示词已经检查完。": "Ce prompt a déjà été vérifié.",
+          "换一版": "Autre version",
+          "还没有检查": "Pas encore vérifié",
+          "检查只读，不改动输入框。": "Lecture seule. Le brouillon n'est pas modifié.",
+          "重新检查": "Revérifier",
       },
       de: {
           "提示词优化": "Prompt-Optimierer",
@@ -1467,6 +1639,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Als Persönlichkeitsdatei mit Sprechweise und typischen Urteilsmustern.",
           "你要的是一个有脾气、有取舍的长期搭档。": "Sie wollen einen langfristigen Partner mit eigenem Charakter und klaren Positionen.",
           "语气、原则、会做与不会做写得具体。": "Konkreter Ton, Prinzipien und klare Grenzen, was er tut und was nicht.",
+          "继续修改": "Weiter bearbeiten",
+          "优化草稿": "Entwurf optimieren",
+          "已生成": "Erzeugt",
+          "检查": "Prüfen",
+          "检查中…": "Prüfung…",
+          "结果": "Ergebnis",
+          "差异": "Unterschiede",
+          "只看改动": "Nur Änderungen",
+          "显示全文": "Alles anzeigen",
+          "正在检查…": "Prüfung…",
+          "检查结果": "Prüfergebnis",
+          "已修改": "Geändert",
+          "分数已过期": "Punktzahl veraltet",
+          "已应用修改，等待重新检查": "Änderungen angewendet, erneute Prüfung",
+          "可应用的修改": "Anwendbare Änderungen",
+          "开始检查": "Prüfung starten",
+          "应用全部": "Alle anwenden",
+          "查看结果": "Ergebnis ansehen",
+          "确认替换": "Ersetzen bestätigen",
+          "审阅改动": "Änderungen prüfen",
+          "检查提示词": "Prompt prüfen",
+          "检查没有完成": "Prüfung nicht abgeschlossen",
+          "只检查，不改动输入框。": "Nur Prüfung. Der Entwurf bleibt unverändert.",
+          "这版提示词已经检查完。": "Dieser Prompt wurde bereits geprüft.",
+          "换一版": "Andere Version",
+          "还没有检查": "Noch nicht geprüft",
+          "检查只读，不改动输入框。": "Nur Prüfung. Der Entwurf bleibt unverändert.",
+          "重新检查": "Erneut prüfen",
       },
       ru: {
           "提示词优化": "Оптимизатор промптов",
@@ -1670,6 +1870,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Пишет файл персоны: манера речи и привычки суждений.",
           "你要的是一个有脾气、有取舍的长期搭档。": "Нужен долгий партнёр с характером и собственным мнением.",
           "语气、原则、会做与不会做写得具体。": "Конкретные тон, принципы и то, что персона делать не станет.",
+          "继续修改": "Продолжить правку",
+          "优化草稿": "Улучшить черновик",
+          "已生成": "Готово",
+          "检查": "Проверить",
+          "检查中…": "Проверка…",
+          "结果": "Результат",
+          "差异": "Различия",
+          "只看改动": "Только изменения",
+          "显示全文": "Показать всё",
+          "正在检查…": "Проверка…",
+          "检查结果": "Результат проверки",
+          "已修改": "Изменено",
+          "分数已过期": "Оценка устарела",
+          "已应用修改，等待重新检查": "Правки применены, идёт проверка",
+          "可应用的修改": "Доступные правки",
+          "开始检查": "Начать проверку",
+          "应用全部": "Применить всё",
+          "查看结果": "Посмотреть результат",
+          "确认替换": "Подтвердить замену",
+          "审阅改动": "Просмотреть изменения",
+          "检查提示词": "Проверить промпт",
+          "检查没有完成": "Проверка не завершена",
+          "只检查，不改动输入框。": "Только проверка. Черновик не меняется.",
+          "这版提示词已经检查完。": "Этот промпт уже проверен.",
+          "换一版": "Другой вариант",
+          "还没有检查": "Ещё не проверено",
+          "检查只读，不改动输入框。": "Только проверка. Черновик не меняется.",
+          "重新检查": "Проверить снова",
       },
       pt: {
           "提示词优化": "Otimizador de prompts",
@@ -1873,6 +2101,34 @@ window.__ModuleLoader__.load({
           "写成带说话方式与判断习惯的人格文件。": "Escreve um arquivo de persona com jeito de falar e hábitos de julgamento.",
           "你要的是一个有脾气、有取舍的长期搭档。": "Você quer um parceiro de longo prazo, com personalidade e opiniões próprias.",
           "语气、原则、会做与不会做写得具体。": "Tom, princípios e o que ele faz ou não faz, tudo escrito de forma concreta.",
+          "继续修改": "Continuar editando",
+          "优化草稿": "Otimizar rascunho",
+          "已生成": "Gerado",
+          "检查": "Verificar",
+          "检查中…": "Verificando…",
+          "结果": "Resultado",
+          "差异": "Diferenças",
+          "只看改动": "Apenas alterações",
+          "显示全文": "Mostrar tudo",
+          "正在检查…": "Verificando…",
+          "检查结果": "Resultado da verificação",
+          "已修改": "Alterado",
+          "分数已过期": "Pontuação desatualizada",
+          "已应用修改，等待重新检查": "Alterações aplicadas, verificando",
+          "可应用的修改": "Alterações aplicáveis",
+          "开始检查": "Iniciar verificação",
+          "应用全部": "Aplicar tudo",
+          "查看结果": "Ver resultado",
+          "确认替换": "Confirmar substituição",
+          "审阅改动": "Revisar alterações",
+          "检查提示词": "Verificar prompt",
+          "检查没有完成": "A verificação não terminou",
+          "只检查，不改动输入框。": "Apenas verifica. O rascunho não muda.",
+          "这版提示词已经检查完。": "Este prompt já foi verificado.",
+          "换一版": "Outra versão",
+          "还没有检查": "Ainda não verificado",
+          "检查只读，不改动输入框。": "Apenas verifica. O rascunho não muda.",
+          "重新检查": "Verificar novamente",
       },
     };
     /* @messages-end */
@@ -2049,6 +2305,122 @@ window.__ModuleLoader__.load({
         gained,
         lost,
       };
+    }
+
+    /** Split text into tokens: CJK characters, words, whitespace, punctuation. */
+    function tokenize(text) {
+      return String(text ?? "").match(/[\u4e00-\u9fff]|[A-Za-z0-9_]+|\s+|[^\s]/g) ?? [];
+    }
+
+    /** Mark tokens that are not part of the longest common subsequence. */
+    function tokenMask(before, after) {
+      const source = tokenize(before);
+      const target = tokenize(after);
+      const n = source.length;
+      const m = target.length;
+      const keepSource = new Array(n).fill(false);
+      const keepTarget = new Array(m).fill(false);
+      if (n === 0 || m === 0 || n * m > 240000) return { source, target, keepSource, keepTarget };
+      const width = m + 1;
+      const dp = new Uint32Array((n + 1) * width);
+      for (let i = n - 1; i >= 0; i -= 1) {
+        for (let j = m - 1; j >= 0; j -= 1) {
+          dp[i * width + j] = source[i] === target[j]
+            ? dp[(i + 1) * width + j + 1] + 1
+            : Math.max(dp[(i + 1) * width + j], dp[i * width + j + 1]);
+        }
+      }
+      let i = 0;
+      let j = 0;
+      while (i < n && j < m) {
+        if (source[i] === target[j]) {
+          keepSource[i] = true;
+          keepTarget[j] = true;
+          i += 1;
+          j += 1;
+        } else if (dp[(i + 1) * width + j] >= dp[i * width + j + 1]) {
+          i += 1;
+        } else {
+          j += 1;
+        }
+      }
+      return { source, target, keepSource, keepTarget };
+    }
+
+    /** Render token spans with changed runs wrapped in a mark. */
+    function markedTokens(tokens, keep, className, keyPrefix) {
+      const parts = [];
+      let buffer = "";
+      let marked = false;
+      let index = 0;
+      const flush = () => {
+        if (buffer.length === 0) return;
+        parts.push(marked
+          ? h("mark", { key: `${keyPrefix}-${index}`, className }, buffer)
+          : h("span", { key: `${keyPrefix}-${index}` }, buffer));
+        index += 1;
+        buffer = "";
+      };
+      for (let at = 0; at < tokens.length; at += 1) {
+        const next = !keep[at];
+        if (next !== marked) {
+          flush();
+          marked = next;
+        }
+        buffer += tokens[at];
+      }
+      flush();
+      return parts;
+    }
+
+    /** Pair deleted and added lines so each pair can be diffed word by word. */
+    function pairDiffRows(rows) {
+      const pairs = new Map();
+      let deleted = [];
+      let added = [];
+      const flush = () => {
+        const count = Math.max(deleted.length, added.length);
+        for (let at = 0; at < count; at += 1) {
+          const del = deleted[at];
+          const add = added[at];
+          if (!del || !add) continue;
+          const mask = tokenMask(del.text, add.text);
+          pairs.set(del, { tokens: mask.source, keep: mask.keepSource });
+          pairs.set(add, { tokens: mask.target, keep: mask.keepTarget });
+        }
+        deleted = [];
+        added = [];
+      };
+      for (const row of rows) {
+        if (row.t === "del") deleted.push(row);
+        else if (row.t === "add") added.push(row);
+        else flush();
+      }
+      flush();
+      return pairs;
+    }
+
+    /** Render one diff list with optional word-level highlighting. */
+    function renderDiffRows(rows, pairs, showUnchanged, keyPrefix, gapLabel = "行未显示") {
+      const visible = showUnchanged ? rows : rows.filter((row) => row.t !== "same" && row.t !== "gap");
+      return visible.map((row, index) => {
+        const pair = pairs.get(row);
+        const content = row.t === "gap"
+          ? `${row.text} ${gapLabel}`
+          : pair
+            ? markedTokens(pair.tokens, pair.keep, row.t === "del" ? "po-hl-del" : "po-hl-add", `${keyPrefix}-${index}`)
+            : row.text || " ";
+        return h("div", {
+          key: `${keyPrefix}-${row.t}-${index}`,
+          className: "po-row",
+          "data-t": row.t,
+          "data-kind": row.t === "same" ? "same" : row.t,
+        },
+          h("span", { className: "po-sign", "aria-hidden": "true" },
+            row.t === "add" ? "+" : row.t === "del" ? "−" : row.t === "gap" ? "···" : " "),
+          h("span", { className: "po-rowtext" }, content),
+        );
+      });
     }
 
     /* ------------------------------------------------------------------ *
@@ -2409,6 +2781,7 @@ window.__ModuleLoader__.load({
         key,
         type: "button",
         className: "po-menuitem",
+        role: "menuitem",
         ...(checked === undefined ? {} : { "data-checked": checked ? "true" : "false" }),
         onClick,
       },
@@ -2478,13 +2851,13 @@ window.__ModuleLoader__.load({
       const [menu, setMenu] = useState(null);
       const [openId, setOpenId] = useState("");
       const [store, setStore] = useState(loadStore);
-      const [consentEntry, setConsentEntry] = useState(null);
       const [rootId, setRootId] = useState("");
       const [cmpId, setCmpId] = useState("");
       const [review, setReview] = useState(false);
       const [undoText, setUndoText] = useState("");
       const [copied, setCopied] = useState("");
-      const [sourceOpen, setSourceOpen] = useState(false);
+      const [resultTab, setResultTab] = useState("result");
+      const [showUnchanged, setShowUnchanged] = useState(false);
       const [usedSource, setUsedSource] = useState("");
       const [usedTemplateId, setUsedTemplateId] = useState("");
       const [clearArmed, setClearArmed] = useState(false);
@@ -2547,10 +2920,14 @@ window.__ModuleLoader__.load({
           if (box.top > seat.top - 4 || box.bottom < seat.top - 600) return;
           top = Math.min(top, box.top);
         });
-        const width = Math.min(520, window.innerWidth - 24);
-        const left = Math.max(12, Math.min(seat.right - width, window.innerWidth - width - 12));
-        const maxHeight = Math.max(160, Math.min(window.innerHeight * 0.72, top - 16));
-        setAnchor({ left, bottom: Math.max(12, window.innerHeight - top + 8), width, maxHeight });
+        const narrow = window.innerWidth < 700;
+        const gutter = narrow ? 8 : 24;
+        const width = narrow ? window.innerWidth - gutter * 2 : Math.min(760, window.innerWidth - 48);
+        const left = narrow ? gutter : Math.max(gutter, Math.min(seat.right - width, window.innerWidth - width - gutter));
+        const maxHeight = narrow ? window.innerHeight - gutter * 2 : Math.max(240, Math.min(window.innerHeight * 0.78, top - 16));
+        setAnchor(narrow
+          ? { left, top: gutter, bottom: gutter, width, maxHeight, narrow: true }
+          : { left, bottom: Math.max(12, window.innerHeight - top + 8), width, maxHeight, narrow: false });
       }, []);
 
       const close = useCallback(() => {
@@ -2562,6 +2939,7 @@ window.__ModuleLoader__.load({
         setMenu(null);
         setReview(false);
         setStatus((current) => (current === "running" ? "idle" : current));
+        window.setTimeout(() => seatRef.current?.focus({ preventScroll: true }), 0);
       }, []);
 
       const openPanel = useCallback(() => {
@@ -2569,6 +2947,8 @@ window.__ModuleLoader__.load({
         autoSigRef.current = "";
         setView("run");
         setReview(false);
+        setResultTab("result");
+        setShowUnchanged(false);
         setError("");
         setOpen(true);
       }, [open]);
@@ -2629,6 +3009,15 @@ window.__ModuleLoader__.load({
         };
       }, [open, menu, review, place, close]);
 
+      useEffect(() => {
+        if (!open || !anchor) return undefined;
+        const id = window.setTimeout(() => {
+          const node = panelRef.current;
+          if (node && !node.contains(document.activeElement)) node.focus({ preventScroll: true });
+        }, 80);
+        return () => window.clearTimeout(id);
+      }, [open, anchor]);
+
       useEffect(() => () => {
         timers.current.forEach((id) => window.clearTimeout(id));
         abortRef.current?.abort();
@@ -2671,10 +3060,7 @@ window.__ModuleLoader__.load({
         };
         if (!entry.rootId) entry.rootId = entry.id;
         if (storeRef.current.consent === "no") return;
-        if (storeRef.current.consent === "unknown") {
-          setConsentEntry(entry);
-          return;
-        }
+        if (storeRef.current.consent === "unknown") return;
         setStore((previous) => {
           const next = withEntry(previous, entry);
           persist(next);
@@ -2735,7 +3121,6 @@ window.__ModuleLoader__.load({
         setUsage(null);
         setElapsedMs(0);
         setReview(false);
-        setConsentEntry(null);
         setUsedSource(sourceText);
         setUsedTemplateId(picked.id);
         const started = performance.now();
@@ -2760,6 +3145,7 @@ window.__ModuleLoader__.load({
           setModelUsed(typeof final.model === "string" ? final.model : "");
           setUsage(final.usage ?? null);
           setElapsedMs(elapsed);
+          setResultTab("result");
           setStatus("done");
           lastSigRef.current = `${mode}|${picked.id}|${sourceText}`;
           recordEntry({ text, sourceText, template: picked, elapsed, model: final.model, tokenUsage: final.usage });
@@ -2925,15 +3311,6 @@ window.__ModuleLoader__.load({
         setFlash("");
       }
 
-      function send() {
-        if (!result) return;
-        inputActions?.setDraft?.(result);
-        inputActions?.submit?.();
-        setFlash("done");
-        later(() => setFlash(""), 1800);
-        close();
-      }
-
       async function extract() {
         if (!result || extracting) return;
         extractRef.current?.abort();
@@ -2959,8 +3336,8 @@ window.__ModuleLoader__.load({
         }
       }
 
-      async function runCheck() {
-        if (!result || checking || busy) return;
+      async function runCheck(promptText = result) {
+        if (!promptText || checking || busy) return;
         checkRef.current?.abort();
         const controller = new AbortController();
         checkRef.current = controller;
@@ -2969,7 +3346,7 @@ window.__ModuleLoader__.load({
         setCheck(null);
         try {
           const payload = await postJson(REVIEW_ROUTE, {
-            promptContent: result,
+            promptContent: promptText,
             ...(parsePin(pin) ?? {}),
             ...(sessionId ? { sessionId } : {}),
           }, controller.signal);
@@ -2992,8 +3369,27 @@ window.__ModuleLoader__.load({
         const next = result.slice(0, at) + issue.replacement + result.slice(at + issue.quote.length);
         setResult(next);
         setCheck((current) => (current
-          ? { ...current, issues: current.issues.filter((row) => row.quote !== issue.quote) }
+          ? { ...current, issues: current.issues.filter((row) => row.quote !== issue.quote), stale: true }
           : current));
+      }
+
+      /** Apply every issue whose quote still occurs in the result, then re-score. */
+      function applyAllIssues() {
+        if (!check || checking || !result) return;
+        let next = result;
+        let applied = 0;
+        for (const issue of check.issues) {
+          if (!issue || typeof issue.quote !== "string" || typeof issue.replacement !== "string") continue;
+          const at = next.indexOf(issue.quote);
+          if (at < 0) continue;
+          next = next.slice(0, at) + issue.replacement + next.slice(at + issue.quote.length);
+          applied += 1;
+        }
+        if (applied === 0) return;
+        setResult(next);
+        setResultTab("result");
+        setCheck((current) => (current ? { ...current, issues: [], stale: true, applied } : current));
+        later(() => runCheck(next), 140);
       }
 
       function swapVariant() {
@@ -3042,7 +3438,6 @@ window.__ModuleLoader__.load({
           persist(next);
           return next;
         });
-        setConsentEntry(null);
       }
 
       function declineConsent() {
@@ -3051,7 +3446,6 @@ window.__ModuleLoader__.load({
           persist(next);
           return next;
         });
-        setConsentEntry(null);
       }
 
       function openCompare(entry) {
@@ -3094,12 +3488,40 @@ window.__ModuleLoader__.load({
         }).catch(() => {});
       }
 
+      const modeLabel = (entry) => (entry.id === "iterate" ? T("继续修改") : T(entry.label));
+      const modelPick = h("button", {
+        type: "button",
+        className: "po-pick",
+        "aria-haspopup": "menu",
+        "aria-expanded": menu?.name === "model" ? "true" : "false",
+        onClick: (event) => toggleMenu("model", event),
+        title: T("模型"),
+      },
+        h(Icon, { name: parsePin(pin) ? "lock" : "spark", size: 12 }),
+        h("span", null, parsePin(pin) ? modelLabel(panelCatalog, pin) : T("跟随当前模型")),
+        h(Icon, { name: "chevronDown", size: 11 }),
+      );
+
       const head = (() => {
         if (review) {
           return h("div", { className: "po-head" },
             h(IconButton, { name: "chevronLeft", label: T("返回"), onClick: () => setReview(false) }),
-            h("div", { className: "po-title" }, h("span", null, T("确认替换草稿"))),
+            h("div", { className: "po-title" }, h("span", null, T("审阅改动"))),
+            h("span", { className: "po-status" },
+              h("span", null, `+${analyzeChange(draft, result).added} −${analyzeChange(draft, result).removed}`)),
             h("div", { className: "po-spacer" }),
+            h(IconButton, { name: "x", label: T("关闭"), onClick: close }),
+          );
+        }
+        if (view === "check") {
+          return h("div", { className: "po-head" },
+            h(IconButton, { name: "chevronLeft", label: T("返回"), onClick: () => setView("run") }),
+            h("div", { className: "po-title" },
+              h(Icon, { name: "check", size: 15 }),
+              h("span", null, T("检查提示词")),
+            ),
+            h("div", { className: "po-spacer" }),
+            check?.model ? h("span", { className: "po-meta" }, check.model.split("/").slice(1).join("/") || check.model) : null,
             h(IconButton, { name: "x", label: T("关闭"), onClick: close }),
           );
         }
@@ -3111,7 +3533,7 @@ window.__ModuleLoader__.load({
               onClick: () => { setEditForm(null); setView("run"); },
             }),
             h("div", { className: "po-title" },
-              h(Icon, { name: "braces", size: 14 }),
+              h(Icon, { name: "braces", size: 15 }),
               h("span", null, T("自定义模板")),
             ),
             h("div", { className: "po-spacer" }),
@@ -3122,7 +3544,7 @@ window.__ModuleLoader__.load({
           return h("div", { className: "po-head" },
             h(IconButton, { name: "chevronLeft", label: T("返回"), onClick: () => setView(view === "compare" ? "history" : "run") }),
             h("div", { className: "po-title" },
-              h(Icon, { name: "clock", size: 14 }),
+              h(Icon, { name: "clock", size: 15 }),
               h("span", null, T(view === "compare" ? "版本对比" : "优化历史")),
               view === "history" ? h("span", { className: "po-count" }, String(store.entries.length)) : null,
             ),
@@ -3138,25 +3560,30 @@ window.__ModuleLoader__.load({
             h(IconButton, { name: "x", label: T("关闭"), onClick: close }),
           );
         }
+        const status = busy
+          ? h("span", { className: "po-status" }, h("span", { className: "po-dot" }), T("生成中"))
+          : result
+            ? h("span", { className: "po-status" }, `${T("已生成")}${elapsedMs ? ` · ${secondsLabel(elapsedMs)}` : ""}`)
+            : null;
         return h("div", { className: "po-head" },
           h("div", { className: "po-title" },
-            h(Icon, { name: "spark", size: 14 }),
-            h("span", null, T("提示词优化")),
-            busy ? h("span", { className: "po-dot" }) : null,
+            h(Icon, { name: "spark", size: 15 }),
+            h("span", null, T("优化草稿")),
           ),
+          status,
           h("div", { className: "po-spacer" }),
           h("span", { style: { position: "relative", display: "inline-flex" } },
             h(IconButton, { name: "clock", label: T("优化历史"), onClick: () => { setView("history"); setMenu(null); } }),
             store.entries.length > 0 ? h("span", {
               className: "po-dot",
-              style: { position: "absolute", top: 5, right: 5, width: 5, height: 5, animation: "none" },
+              style: { position: "absolute", top: 6, right: 6, width: 5, height: 5, animation: "none" },
             }) : null,
           ),
           h(IconButton, { name: "x", label: T("关闭"), onClick: close }),
         );
       })();
 
-      const toolbar = view === "run" && !review ? h("div", { className: "po-toolbar" },
+      const toolbar = view === "run" && !review ? h("div", { className: "po-context" },
         h("div", { className: "po-tabs", role: "tablist" },
           (panelCatalog.modes ?? EMPTY_CATALOG.modes).map((entry) => h("button", {
             key: entry.id,
@@ -3166,7 +3593,7 @@ window.__ModuleLoader__.load({
             "aria-selected": mode === entry.id ? "true" : "false",
             disabled: busy,
             onClick: () => chooseMode(entry.id),
-          }, T(entry.label))),
+          }, modeLabel(entry))),
         ),
         h("button", {
           type: "button",
@@ -3174,26 +3601,18 @@ window.__ModuleLoader__.load({
           "aria-haspopup": "menu",
           "aria-expanded": menu?.name === "template" ? "true" : "false",
           onClick: (event) => toggleMenu("template", event),
+          title: templateRow ? T(templateRow.useWhen) : T("模板"),
         },
           h("span", null, templateRow ? T(templateRow.label) : T("模板")),
-          h(Icon, { name: "chevronDown", size: 12 }),
+          h(Icon, { name: "chevronDown", size: 11 }),
         ),
+        modelPick,
+        h("div", { className: "po-spacer" }),
       ) : null;
 
       const errorBanner = error ? h("div", { className: "po-banner", role: "alert" },
         h(Icon, { name: "alert", size: 14 }),
         h("span", null, error),
-      ) : null;
-
-      const consentCard = store.consent === "unknown" && consentEntry ? h("div", { className: "po-card" },
-        h("div", { className: "po-cardhead" },
-          h("div", { className: "po-cardtitle" }, h(Icon, { name: "clock", size: 13 }), h("span", null, T("保留优化记录？"))),
-        ),
-        h("p", { className: "po-note", style: { padding: "0 10px 8px" } }, T("记录只留在这台电脑，不会上传。")),
-        h("div", { className: "po-hactions", style: { padding: "0 10px 10px" } },
-          h(Button, { onClick: declineConsent }, T("不保留")),
-          h(Button, { variant: "primary", onClick: () => grantConsent(consentEntry) }, T("保留")),
-        ),
       ) : null;
 
       const iterateField = view === "run" && mode === "iterate" ? h("div", { className: "po-field" },
@@ -3214,6 +3633,25 @@ window.__ModuleLoader__.load({
         h("span", { className: "po-hint" }, `${T("原稿")} ${countChars(sourceNow)} ${T("字")} · ${T("只改你指出的地方")}`),
       ) : null;
 
+      const resultDiffStats = result ? analyzeChange(sourceNow, result) : null;
+      const resultDiffRows = result ? diffLines(sourceNow, result) : [];
+      const resultDiffPairs = pairDiffRows(resultDiffRows);
+      const resultMeta = [
+        modelUsed ? modelUsed.split("/").slice(1).join("/") || modelUsed : "",
+        elapsedMs ? secondsLabel(elapsedMs) : "",
+        result ? `${countChars(result)} ${T("字")}` : "",
+        usageLabel(usage),
+      ].filter(Boolean);
+
+      const resultTabButton = (id, label) => h("button", {
+        key: id,
+        type: "button",
+        role: "tab",
+        className: "po-viewtab",
+        "aria-selected": resultTab === id ? "true" : "false",
+        onClick: () => setResultTab(id),
+      }, label);
+
       const resultCard = view === "run" && (result || busy) ? h("div", { className: "po-card" },
         h("div", { className: "po-cardhead" },
           busy ? h("span", { className: "po-dot" }) : null,
@@ -3233,17 +3671,11 @@ window.__ModuleLoader__.load({
             ? h("span", { className: "po-chip", "data-tone": "warn" }, T("模板已切换"))
             : null,
           h("div", { className: "po-spacer" }),
-          h("span", { className: "po-meta" }, [
-            modelUsed ? modelUsed.split("/").slice(1).join("/") || modelUsed : "",
-            elapsedMs ? secondsLabel(elapsedMs) : "",
-            result ? `${countChars(result)} ${T("字")}` : "",
-            usageLabel(usage),
-          ].filter(Boolean).join(" · ")),
-          result ? h(IconButton, {
+          result && !busy ? h(IconButton, {
             name: "check",
-            label: T(checking ? "体检中…" : check ? "重新体检" : "体检"),
-            disabled: busy || checking,
-            onClick: runCheck,
+            label: T(checking ? "检查中…" : "检查"),
+            disabled: checking,
+            onClick: () => { setView("check"); runCheck(); },
           }) : null,
           result ? h(IconButton, {
             name: copied === "result" ? "check" : "copy",
@@ -3257,7 +3689,24 @@ window.__ModuleLoader__.load({
             onClick: extract,
           }) : null,
         ),
-        h("div", { className: "po-rich" }, renderMarkup(result, "result"), busy ? h("span", { className: "po-caret" }) : null),
+        result && resultMeta.length > 0 ? h("div", { className: "po-meta-row" }, resultMeta.join(" · ")) : null,
+        result && !busy ? h("div", { className: "po-viewtabs", role: "tablist" },
+          resultTabButton("result", T("结果")),
+          resultTabButton("source", T("原稿")),
+          resultTabButton("diff", T("差异")),
+        ) : null,
+        resultTab === "source" && result && !busy
+          ? h("pre", { className: "po-text", "data-muted": "true" }, sourceNow)
+          : resultTab === "diff" && result && !busy
+            ? h("div", { style: { display: "flex", flexDirection: "column", gap: 10 } },
+              h("div", { className: "po-summary" },
+                h("span", null, `+${resultDiffStats.added}`),
+                h("span", null, `−${resultDiffStats.removed}`),
+                h("span", null, `${resultDiffStats.beforeChars} → ${resultDiffStats.afterChars} ${T("字")}`),
+              ),
+              h("div", { className: "po-diff" }, renderDiffRows(resultDiffRows, resultDiffPairs, true, "result-diff", T("行未显示"))),
+            )
+            : h("div", { className: "po-rich" }, renderMarkup(result, "result"), busy ? h("span", { className: "po-caret" }) : null),
         vars ? h("div", { className: "po-vars" },
           h("div", { className: "po-cardhead", style: { borderTop: "1px solid var(--dsw-alias-border-l1)" } },
             h("div", { className: "po-cardtitle" }, h("span", null, T("可参数化片段")),
@@ -3275,84 +3724,110 @@ window.__ModuleLoader__.load({
               h("em", null, variable.value),
             )),
           ),
-          h("p", { className: "po-note", style: { padding: "0 10px 10px" } },
+          h("p", { className: "po-note" },
             vars.templatedError ? vars.templatedError : T("写回后仍可继续编辑")),
         ) : null,
       ) : null;
 
       const dimTone = (value) => (value === null || value === undefined ? undefined : value < 60 ? "low" : value < 80 ? "mid" : "ok");
-
-      const checkCard = view === "run" && (check || checking || checkError) ? h("div", { className: "po-card" },
-        h("div", { className: "po-cardhead" },
-          h("div", { className: "po-cardtitle" }, h(Icon, { name: "check", size: 13 }), h("span", null, T("提示词体检"))),
-          check ? h("span", { className: "po-chip" }, `${check.score} / 100`) : null,
-          checking ? h("span", { className: "po-chip" }, T("体检中…")) : null,
-          h("div", { className: "po-spacer" }),
-          check?.model ? h("span", { className: "po-meta" }, check.model.split("/").slice(1).join("/") || check.model) : null,
-          check && !checking ? h(IconButton, { name: "refresh", label: T("重新体检"), onClick: runCheck }) : null,
-        ),
-        checking
-          ? h("div", { className: "po-empty", style: { padding: "14px 12px" } },
-            h("span", { className: "po-dot" }),
-            h("p", null, T("体检只读，不改动草稿")))
-          : null,
-        checkError
-          ? h("p", { className: "po-note", style: { padding: "0 10px 10px", color: "var(--dsw-alias-state-error)" } },
-            `${T("体检失败")}：${checkError}`)
-          : null,
-        check && !checking ? h("div", { className: "po-check" },
-          h("div", { className: "po-scoreline" },
-            h("div", { className: "po-score" }, String(check.score), h("small", null, "/100")),
-            h("p", { className: "po-note", style: { flex: 1, minWidth: 0 } }, check.summary || ""),
+      const scoreTone = (value) => (value === null || value === undefined ? "mid" : value < 60 ? "low" : value < 80 ? "mid" : "ok");
+      const checkRing = (() => {
+        const score = check && !check.stale ? check.score : null;
+        const radius = 44;
+        const circumference = 2 * Math.PI * radius;
+        const dash = score === null ? 0 : Math.max(0, Math.min(100, score)) / 100 * circumference;
+        const tone = scoreTone(score);
+        const stroke = tone === "low"
+          ? "var(--dsw-alias-state-error)"
+          : tone === "mid"
+            ? "var(--dsw-alias-state-business-primary)"
+            : "var(--dsw-alias-brand-primary)";
+        return h("div", { className: "po-ring" },
+          h("svg", { width: 104, height: 104, viewBox: "0 0 104 104", "aria-hidden": "true" },
+            h("circle", { cx: 52, cy: 52, r: radius, fill: "none", stroke: "var(--dsw-alias-interactive-bg-hover)", strokeWidth: 9 }),
+            h("circle", {
+              cx: 52, cy: 52, r: radius, fill: "none", stroke, strokeWidth: 9,
+              strokeLinecap: "round", strokeDasharray: `${dash} ${circumference}`,
+            }),
           ),
-          h("div", { className: "po-dims" }, REVIEW_DIMS.map(([key, label]) => {
-            const value = check.dims?.[key];
-            return h("div", { key, className: "po-dim" },
-              h("div", { className: "po-dimhead" },
-                h("span", null, T(label)),
-                h("span", null, value === null || value === undefined ? "—" : String(value)),
-              ),
-              h("div", { className: "po-bar", "data-tone": dimTone(value) },
-                h("i", { style: { width: `${value ?? 0}%` } })),
-            );
-          })),
-          check.issues.length > 0
-            ? h("div", { className: "po-issues" }, check.issues.map((issue) => {
-              const present = result.includes(issue.quote);
-              return h("div", { key: issue.quote, className: "po-issue" },
-                h("div", { className: "po-issuehead" },
-                  h("span", { className: "po-sev", "data-sev": issue.severity },
-                    T(issue.severity === "high" ? "高" : issue.severity === "low" ? "低" : "中")),
-                  h("strong", { title: issue.title }, issue.title || issue.why || ""),
-                  h(Button, {
-                    variant: "ghost",
-                    disabled: !present,
-                    title: present ? T("应用") : T("位置已变，无法直接套用"),
-                    onClick: () => applyIssue(issue),
-                  }, T("应用")),
-                ),
-                h("pre", { className: "po-quote" }, issue.quote),
-                h("p", { className: "po-fix" }, issue.replacement, issue.why ? h("small", null, issue.why) : null),
-              );
-            }))
-            : h("p", { className: "po-note", style: { padding: "2px 10px 10px" } },
-              h("strong", null, T("未发现问题")), " · ", T("这版已经没什么可挑的。")),
-        ) : null,
-      ) : null;
+          h("div", { className: "po-ringnum" },
+            h("b", null, score === null ? "—" : String(score)),
+            h("span", null, check?.stale ? T("已修改") : "/ 100"),
+          ),
+        );
+      })();
 
-      const sourceCard = view === "run" && (result || busy) && sourceNow.trim() ? h("div", { className: "po-card" },
-        h("button", {
-          type: "button",
-          className: "po-cardhead",
-          style: { width: "100%", border: 0, background: "transparent", cursor: "pointer", textAlign: "left" },
-          onClick: () => setSourceOpen((value) => !value),
-        },
-          h("div", { className: "po-cardtitle" }, h("span", null, T("原稿"))),
-          h("div", { className: "po-spacer" }),
-          h("span", { className: "po-meta" }, `${countChars(sourceNow)} ${T("字")}`),
-          h(Icon, { name: sourceOpen ? "chevronDown" : "chevronRight", size: 12 }),
-        ),
-        sourceOpen ? h("pre", { className: "po-text", "data-muted": "true" }, sourceNow) : null,
+      const checkView = view === "check" ? h("div", { className: "po-body" },
+        errorBanner,
+        checking
+          ? h("div", { className: "po-empty" },
+            h("span", { className: "po-dot" }),
+            h("strong", null, T("正在检查…")),
+            h("p", null, T("只检查，不改动输入框。")),
+          )
+          : checkError
+            ? h("div", { className: "po-empty" },
+              h(Icon, { name: "alert", size: 28 }),
+              h("strong", null, T("检查没有完成")),
+              h("p", null, checkError),
+              h(Button, { variant: "primary", onClick: () => runCheck(), icon: "refresh" }, T("重试")),
+            )
+            : check
+              ? h("div", { className: "po-check" },
+                h("div", { className: "po-scoreboard" },
+                  checkRing,
+                  h("div", { className: "po-scorecopy" },
+                    h("h3", null, check.stale ? T("已应用修改，等待重新检查") : T("检查结果")),
+                    h("p", null, check.summary || T("这版提示词已经检查完。")),
+                    h("p", { className: "po-note" },
+                      [
+                        check.model ? check.model.split("/").slice(1).join("/") || check.model : "",
+                        check.stale ? T("分数已过期") : "",
+                      ].filter(Boolean).join(" · ")),
+                  ),
+                ),
+                h("div", { className: "po-dims" }, REVIEW_DIMS.map(([key, label]) => {
+                  const value = check.dims?.[key];
+                  return h("div", { key, className: "po-dim" },
+                    h("div", { className: "po-dimhead" },
+                      h("span", null, T(label)),
+                      h("b", null, value === null || value === undefined ? "—" : String(value)),
+                    ),
+                    h("div", { className: "po-bar", "data-tone": dimTone(value) },
+                      h("i", { style: { width: `${value ?? 0}%` } })),
+                  );
+                })),
+                h("div", { className: "po-issues-head" },
+                  h("h3", null, T("可应用的修改")),
+                  h("span", null, check.issues.length > 0 ? `${check.issues.length}` : T("未发现问题")),
+                ),
+                check.issues.length > 0
+                  ? h("div", { className: "po-issues" }, check.issues.map((issue) => {
+                    const present = result.includes(issue.quote);
+                    return h("div", { key: issue.quote, className: "po-issue" },
+                      h("div", { className: "po-issuehead" },
+                        h("span", { className: "po-sev", "data-sev": issue.severity },
+                          T(issue.severity === "high" ? "高" : issue.severity === "low" ? "低" : "中")),
+                        h("strong", { title: issue.title }, issue.title || issue.why || ""),
+                        h(Button, {
+                          variant: "ghost",
+                          disabled: !present,
+                          title: present ? T("应用") : T("位置已变，无法直接套用"),
+                          onClick: () => applyIssue(issue),
+                        }, T("应用")),
+                      ),
+                      h("pre", { className: "po-quote" }, issue.quote),
+                      h("p", { className: "po-fix" }, issue.replacement, issue.why ? h("small", null, issue.why) : null),
+                    );
+                  }))
+                  : h("p", { className: "po-note" }, T("这版已经没什么可挑的。")),
+              )
+              : h("div", { className: "po-empty" },
+                h(Icon, { name: "check", size: 28 }),
+                h("strong", null, T("还没有检查")),
+                h("p", null, T("检查只读，不改动输入框。")),
+                h(Button, { variant: "primary", onClick: () => runCheck(), icon: "check" }, T("开始检查")),
+              ),
       ) : null;
 
       const emptyState = view === "run" && !result && !busy && !sourceNow.trim()
@@ -3365,11 +3840,8 @@ window.__ModuleLoader__.load({
 
       const runView = h("div", { className: "po-body" },
         errorBanner,
-        consentCard,
         iterateField,
         resultCard,
-        checkCard,
-        sourceCard,
         emptyState,
       );
 
@@ -3541,69 +4013,97 @@ window.__ModuleLoader__.load({
         h("p", { className: "po-note" }, T("自定义模板只保存在这台浏览器里，不会上传。")),
       ) : null;
 
-      const reviewRows = result ? collapseDiff(diffLines(draft, result), 2) : [];
-      const reviewView = h("div", { className: "po-body", style: { padding: 0 } },
+      const reviewStats = analyzeChange(draft, result);
+      const reviewRows = result ? collapseDiff(diffLines(draft, result), 3) : [];
+      const reviewPairs = pairDiffRows(reviewRows);
+      const reviewView = h("div", { className: "po-body" },
         result
-          ? h("div", { className: "po-diff" },
-            reviewRows.map((row, index) => h("div", {
-              key: `${row.t}-${index}`,
-              className: "po-row",
-              "data-t": row.t,
-            },
-              h("span", { className: "po-sign" }, row.t === "add" ? "+" : row.t === "del" ? "−" : row.t === "gap" ? "···" : " "),
-              h("span", null, row.t === "gap" ? `${row.text} ${T("行未显示")}` : row.text || " "),
-            )),
+          ? h("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+            h("div", { className: "po-summary" },
+              h("span", null, `+${reviewStats.added}`),
+              h("span", null, `−${reviewStats.removed}`),
+              h("span", null, `${reviewStats.beforeChars} → ${reviewStats.afterChars} ${T("字")}`),
+              h("div", { className: "po-seg", role: "tablist" },
+                h("button", {
+                  type: "button", role: "tab", className: "po-vtab",
+                  "aria-selected": !showUnchanged ? "true" : "false",
+                  onClick: () => setShowUnchanged(false),
+                }, T("只看改动")),
+                h("button", {
+                  type: "button", role: "tab", className: "po-vtab",
+                  "aria-selected": showUnchanged ? "true" : "false",
+                  onClick: () => setShowUnchanged(true),
+                }, T("显示全文")),
+              ),
+            ),
+            h("div", { className: "po-diff" }, renderDiffRows(reviewRows, reviewPairs, showUnchanged, "review", T("行未显示"))),
           )
           : h("div", { className: "po-empty" }, h("strong", null, T("草稿为空"))),
       );
 
-      const footer = view === "run" && !review ? h("div", { className: "po-foot" },
-        h("button", {
-          type: "button",
-          className: "po-pick",
-          style: { marginLeft: 0, maxWidth: 210 },
-          onClick: (event) => toggleMenu("model", event),
-          title: T("模型"),
-        },
-          h(Icon, { name: parsePin(pin) ? "lock" : "spark", size: 12 }),
-          h("span", null, parsePin(pin) ? modelLabel(panelCatalog, pin) : T("跟随当前模型")),
-          h(Icon, { name: "chevronDown", size: 11 }),
-        ),
-        h("span", { className: "po-meta", title: templateRow ? T(templateRow.useWhen) : "" }, templateRow ? T(templateRow.useWhen) : ""),
-        h("div", { className: "po-spacer" }),
-        busy
-          ? h(Button, { onClick: () => abortRef.current?.abort(), icon: "stop" }, T("停止"))
-          : mode === "iterate" && result
-            ? h("div", { style: { display: "flex", gap: 6 } },
-              h(Button, { variant: "ghost", onClick: accept }, T("替换草稿")),
-              h(Button, { variant: "primary", onClick: run, icon: "refresh" }, T("开始迭代")),
-            )
-            : result && usedTemplateId && usedTemplateId !== (templateRow?.id ?? "")
-              ? h("div", { style: { display: "flex", gap: 6 } },
-                h(Button, { variant: "ghost", onClick: accept }, T("替换草稿")),
-                h(Button, { variant: "primary", onClick: run, icon: "refresh" }, T("用新模板重跑")),
-              )
-              : result
-                ? h("div", { style: { display: "flex", gap: 6 } },
-                  h(Button, { variant: "ghost", onClick: run, icon: "refresh", title: T("再来一版") }, T("再来一版")),
-                  h(Button, { variant: "ghost", onClick: send, icon: "send" }, T("发送")),
-                  h(Button, { variant: "primary", onClick: accept, icon: "arrowRight" }, T("替换草稿")),
-                )
+      const footer = view === "check"
+        ? h("div", { className: "po-foot" },
+          h("span", { className: "po-meta" }, T("只检查，不改动输入框。")),
+          h("div", { className: "po-spacer" }),
+          checking
+            ? h(Button, { onClick: () => { checkRef.current?.abort(); }, icon: "stop" }, T("停止"))
+            : h(Button, { onClick: () => runCheck(), icon: "refresh" }, T("重新检查")),
+          checking
+            ? h(Button, { variant: "primary", disabled: true }, T("查看结果"))
+            : check && check.issues.length > 0
+              ? h(Button, { variant: "primary", onClick: applyAllIssues }, T("应用全部"))
+              : check
+                ? h(Button, { variant: "primary", onClick: () => setView("run") }, T("查看结果"))
+                : h(Button, { variant: "primary", onClick: () => runCheck(), icon: "check" }, T("开始检查")),
+        )
+        : view === "run" && review
+          ? h("div", { className: "po-foot" },
+            h("span", { className: "po-hint" }, T("替换后 9 秒内可撤销")),
+            h("div", { className: "po-spacer" }),
+            h(Button, { variant: "ghost", onClick: () => setReview(false) }, T("取消")),
+            h(Button, { variant: "primary", onClick: confirmReplace }, T("确认替换")),
+          )
+          : view === "run"
+            ? h("div", { className: "po-foot" },
+              busy
+                ? h("span", { className: "po-hint" }, T("生成中"))
+                : result
+                  ? h("span", { className: "po-hint" }, T("替换后 9 秒内可撤销"))
+                  : h("span", { className: "po-meta" }, T("在输入框写点内容，打开后会自动优化")),
+              h("div", { className: "po-spacer" }),
+              busy
+                ? h(Button, { onClick: () => abortRef.current?.abort(), icon: "stop" }, T("停止"))
                 : status === "error"
                   ? h(Button, { onClick: run, icon: "refresh" }, T("重试"))
-                  : h("span", { className: "po-meta" }, T("在输入框写点内容，打开后会自动优化")),
-      ) : view === "run" && review ? h("div", { className: "po-foot", style: { justifyContent: "flex-end" } },
-        h("span", { className: "po-meta", style: { marginRight: "auto" } }, T("替换后 9 秒内可撤销")),
-        h(Button, { variant: "ghost", onClick: () => setReview(false) }, T("取消")),
-        h(Button, { variant: "primary", onClick: confirmReplace }, T("替换草稿")),
-      ) : view === "compare" && cmpEntry ? h("div", { className: "po-foot" },
-        h("span", { className: "po-meta" }, cmpEntry.model || ""),
-        h("div", { className: "po-spacer" }),
-        h(Button, { onClick: () => copy(cmpEntry.output, "compare"), icon: copied === "compare" ? "check" : "copy" }, T("复制结果")),
-        h(Button, { variant: "primary", onClick: () => restore(cmpEntry) }, T("替换草稿")),
-      ) : null;
+                  : result
+                    ? h("div", { style: { display: "flex", gap: 8 } },
+                      mode === "iterate"
+                        ? [
+                          h(Button, { key: "replace", variant: "ghost", onClick: accept }, T("替换草稿")),
+                          h(Button, { key: "iterate", variant: "primary", onClick: run, icon: "refresh" }, T("开始迭代")),
+                        ]
+                        : usedTemplateId && usedTemplateId !== (templateRow?.id ?? "")
+                          ? [
+                            h(Button, { key: "replace", variant: "ghost", onClick: accept }, T("替换草稿")),
+                            h(Button, { key: "rerun", variant: "primary", onClick: run, icon: "refresh" }, T("用新模板重跑")),
+                          ]
+                          : [
+                            h(Button, { key: "again", variant: "ghost", onClick: run, icon: "refresh", title: T("换一版") }, T("换一版")),
+                            h(Button, { key: "accept", variant: "primary", onClick: accept, icon: "arrowRight" }, T("替换草稿")),
+                          ],
+                    )
+                    : null,
+            )
+            : view === "compare" && cmpEntry
+              ? h("div", { className: "po-foot" },
+                h("span", { className: "po-meta" }, cmpEntry.model || ""),
+                h("div", { className: "po-spacer" }),
+                h(Button, { onClick: () => copy(cmpEntry.output, "compare"), icon: copied === "compare" ? "check" : "copy" }, T("复制结果")),
+                h(Button, { variant: "primary", onClick: () => restore(cmpEntry) }, T("替换草稿")),
+              )
+              : null;
 
-      const body = review ? reviewView : view === "edit" ? editView : view === "history" ? historyView : view === "compare" ? compareView : runView;
+      const body = review ? reviewView : view === "check" ? checkView : view === "edit" ? editView : view === "history" ? historyView : view === "compare" ? compareView : runView;
 
       const panel = open && anchor
         ? createPortal(
@@ -3611,24 +4111,30 @@ window.__ModuleLoader__.load({
             ref: panelRef,
             className: "po-panel",
             role: "dialog",
-            "aria-label": T("提示词优化"),
+            tabIndex: -1,
+            "aria-label": T("优化草稿"),
             "aria-modal": "false",
             // A body portal keeps the panel out of the header's drag region.
             "data-window-drag-exclude": "",
             "data-view": review ? "review" : view,
             style: {
               left: anchor.left,
-              bottom: anchor.bottom,
               width: anchor.width,
               maxHeight: anchor.maxHeight,
+              ...(anchor.top !== undefined
+                ? { top: anchor.top, bottom: anchor.bottom }
+                : { bottom: anchor.bottom }),
             },
             onKeyDown: (event) => {
-              if (event.key === "Enter" && (event.metaKey || event.ctrlKey) && view === "run" && !review && !event.defaultPrevented) {
-                event.preventDefault();
-                run();
-              }
+              if (event.key !== "Enter" || !(event.metaKey || event.ctrlKey) || event.defaultPrevented) return;
+              event.preventDefault();
+              if (review) confirmReplace();
+              else if (view === "check" && check?.issues?.length > 0) applyAllIssues();
+              else if (view === "run") run();
             },
           },
+            h("span", { className: "po-sr", role: "status", "aria-live": "polite" },
+              busy ? T("生成中") : result ? T("已生成") : ""),
             head,
             toolbar,
             body,
@@ -3738,12 +4244,15 @@ window.__ModuleLoader__.load({
         menuNode,
         undoText && draft === result
           ? createPortal(h("div", {
-            className: "po-toast",
+            className: "po-undo",
             role: "status",
-            style: anchor ? { bottom: Math.max(16, anchor.bottom + 10) } : undefined,
+            style: anchor ? { bottom: Math.max(16, anchor.bottom + 12) } : undefined,
           },
-            h("span", null, T("已替换草稿 · 9 秒内可撤销")),
-            h("button", { type: "button", onClick: undo }, T("撤销")),
+            h("div", { className: "po-undo-main" },
+              h("span", null, T("已替换草稿 · 9 秒内可撤销")),
+              h("button", { type: "button", onClick: undo }, T("撤销")),
+            ),
+            h("div", { className: "po-undo-bar", "aria-hidden": "true" }),
           ), document.body)
           : null,
       );
