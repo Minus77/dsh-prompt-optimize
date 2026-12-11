@@ -37,6 +37,7 @@ window.__ModuleLoader__.load({
     ];
     const CLIP = 4000;
     const UNDO_MS = 9000;
+    const AUTO_KEY = "dsh.prompt-optimize/auto-run";
 
     /* ------------------------------------------------------------------ *
      * Styles
@@ -78,8 +79,21 @@ window.__ModuleLoader__.load({
 .po-body>*{flex:none}
 .po-note{font-size:12px;line-height:1.6;color:var(--dsw-alias-label-tertiary);margin:0}
 .po-banner{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:9px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-error) 30%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-error) 8%,transparent);color:var(--dsw-alias-state-error);font-size:12.5px;line-height:1.55}
+.po-banner[data-tone="warn"]{border-color:color-mix(in srgb,var(--dsw-alias-state-business-primary) 32%,transparent);background:color-mix(in srgb,var(--dsw-alias-state-business-primary) 8%,transparent);color:var(--dsw-alias-state-business-primary)}
+.po-fidelity{display:flex;flex-direction:column;gap:6px;min-width:0}
+.po-fidelity strong{font-size:12.5px;font-weight:600;line-height:1.5}
+.po-input.po-editarea{min-height:320px;font-family:inherit;font-size:14px;line-height:1.8;resize:vertical}
+.po-varinput{width:132px;height:26px;box-sizing:border-box;padding:0 6px;border:1px solid var(--dsw-alias-border-l2);border-radius:6px;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;outline:none}
+.po-varinput:focus{border-color:var(--dsw-alias-brand-primary)}
+.po-setting{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;font-size:12.5px;color:var(--dsw-alias-label-secondary);cursor:pointer}
+.po-setting input{accent-color:var(--dsw-alias-brand-primary)}
+.po-setting .po-hint{margin-left:auto;font-size:11.5px;color:var(--dsw-alias-label-tertiary)}
 .po-card{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1);overflow:hidden}
 .po-cardhead{display:flex;align-items:center;gap:8px;padding:10px 14px;min-height:42px}
+.po-card>.po-meta-row,.po-card>.po-viewtabs,.po-card>.po-rich,.po-card>.po-text,.po-card>.po-summary,.po-card>.po-diff{margin-left:14px;margin-right:14px}
+.po-card>.po-meta-row{margin-top:2px}
+.po-card>.po-rich,.po-card>.po-text{margin-bottom:14px}
+.po-card>.po-diff{margin-bottom:14px}
 .po-cardtitle{font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary);display:flex;align-items:center;gap:6px;min-width:0;flex:none}
 .po-cardtitle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .po-meta{font-size:12px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -203,9 +217,6 @@ window.__ModuleLoader__.load({
 .po-quote{margin:6px 0 2px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.6;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-interactive-bg-hover);border-radius:6px;padding:7px 9px;white-space:pre-wrap;word-break:break-word;max-height:110px;overflow:auto}
 .po-fix{margin:0;font-size:12.5px;line-height:1.65;color:var(--dsw-alias-label-primary)}
 .po-fix small{display:block;font-size:11.5px;color:var(--dsw-alias-label-tertiary);margin-top:3px}
-.po-toast{position:fixed;z-index:1400;left:50%;bottom:26px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:12.5px;color:var(--dsw-alias-label-primary);animation:po-in .14s ease-out}
-.po-toast button{height:26px;padding:0 9px;border:0;border-radius:6px;background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary);font:inherit;font-size:12px;cursor:pointer}
-.po-toast button:hover{background:var(--dsw-alias-interactive-bg-active)}
 .po-undo{position:fixed;z-index:1400;left:50%;transform:translateX(-50%);width:min(420px,calc(100vw - 32px));box-sizing:border-box;overflow:hidden;border-radius:11px;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l2);box-shadow:0 12px 32px rgba(0,0,0,.16);animation:po-in .14s ease-out}
 .po-undo-main{display:flex;align-items:center;gap:10px;padding:10px 12px 11px}
 .po-undo-main span{font-size:12.5px;color:var(--dsw-alias-label-primary);flex:1;min-width:0}
@@ -213,6 +224,7 @@ window.__ModuleLoader__.load({
 .po-undo-main button:hover{background:var(--dsw-alias-interactive-bg-active)}
 .po-undo-bar{height:3px;background:var(--dsw-alias-brand-primary);transform-origin:left center;animation:po-undo 9s linear forwards}
 .po-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.po-input.po-editarea{min-height:320px;font-family:inherit;font-size:14px;line-height:1.8;resize:vertical}
 @media (max-width:640px){.po-panel{border-radius:12px}.po-head{padding:0 8px 0 14px}.po-context{padding:8px 14px}.po-body{padding:14px 14px 18px}.po-foot{padding:10px 14px}.po-scoreboard{gap:14px}.po-ring{width:86px;height:86px}.po-ring svg{width:86px;height:86px}.po-dims{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.po-cols{grid-template-columns:1fr}.po-diff{font-size:12.5px}.po-row{grid-template-columns:24px minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.po-panel,.po-menu,.po-toast,.po-undo{animation:none}.po-dot,.po-caret{animation:none}.po-undo-bar{animation:none;transform:scaleX(1);opacity:.35}}
 `;
@@ -240,7 +252,6 @@ window.__ModuleLoader__.load({
       check: "m5 13 4 4L19 7",
       stop: "M7 7h10v10H7z",
       refresh: "M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5",
-      send: "M4.5 12 20 4l-5.5 16-2.4-6.6z",
       braces: "M9 4c-2 0-2 2.5-2 4s-.6 3-2 3c1.4 0 2 1.5 2 3s0 4 2 4M15 4c2 0 2 2.5 2 4s.6 3 2 3c-1.4 0-2 1.5-2 3s0 4-2 4",
       columns: "M4 5h7v14H4zM13 5h7v14h-7z",
       alert: "M12 4 3 20h18zM12 10v5M12 17.6v.4",
@@ -248,6 +259,7 @@ window.__ModuleLoader__.load({
       arrowRight: "M4 12h15m-6-6 6 6-6 6",
       plus: "M12 5v14M5 12h14",
       lock: "M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z",
+      edit: "M4 20h4L18 10l-4-4L4 16zM13 7l4 4",
     };
 
     function Icon({ name, size = 14, className }) {
@@ -512,6 +524,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "还没有检查",
           "检查只读，不改动输入框。": "检查只读，不改动输入框。",
           "重新检查": "重新检查",
+          "编辑模板": "编辑模板",
+          "编辑结果": "编辑结果",
+          "保存修改": "保存修改",
+          "取消编辑": "取消编辑",
+          "只改结果，不会动输入框。": "只改结果，不会动输入框。",
+          "保真检查：部分原文内容没有出现在结果里": "保真检查：部分原文内容没有出现在结果里",
+          "可以仍然替换，或先编辑补回。": "可以仍然替换，或先编辑补回。",
+          "搜索历史": "搜索历史",
+          "没有匹配的记录": "没有匹配的记录",
+          "复制填充": "复制填充",
+          "改完变量后可以复制填充结果。": "改完变量后可以复制填充结果。",
+          "结果不能为空。": "结果不能为空。",
       },
       en: {
           "提示词优化": "Prompt optimizer",
@@ -743,6 +767,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Not checked yet",
           "检查只读，不改动输入框。": "Read-only. The composer is not changed.",
           "重新检查": "Recheck",
+          "编辑模板": "Edit template",
+          "编辑结果": "Edit result",
+          "保存修改": "Save changes",
+          "取消编辑": "Cancel editing",
+          "只改结果，不会动输入框。": "Only the result changes. The composer is untouched.",
+          "保真检查：部分原文内容没有出现在结果里": "Fidelity check: some draft content is missing from the result",
+          "可以仍然替换，或先编辑补回。": "You can still replace, or edit it back first.",
+          "搜索历史": "Search history",
+          "没有匹配的记录": "No matching entries",
+          "复制填充": "Copy filled",
+          "改完变量后可以复制填充结果。": "Fill the variables, then copy the finished prompt.",
+          "结果不能为空。": "The result cannot be empty.",
       },
       ja: {
           "提示词优化": "プロンプト最適化",
@@ -974,6 +1010,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "まだチェックしていません",
           "检查只读，不改动输入框。": "チェックのみ。入力欄は変更しません。",
           "重新检查": "再チェック",
+          "编辑模板": "テンプレートを編集",
+          "编辑结果": "結果を編集",
+          "保存修改": "変更を保存",
+          "取消编辑": "編集をキャンセル",
+          "只改结果，不会动输入框。": "結果だけを変更します。入力欄はそのままです。",
+          "保真检查：部分原文内容没有出现在结果里": "忠実性チェック：下書きの一部が結果にありません",
+          "可以仍然替换，或先编辑补回。": "そのまま置換するか、編集して戻せます。",
+          "搜索历史": "履歴を検索",
+          "没有匹配的记录": "一致する記録がありません",
+          "复制填充": "埋め込みをコピー",
+          "改完变量后可以复制填充结果。": "変数を埋めると完成したプロンプトをコピーできます。",
+          "结果不能为空。": "結果は空にできません。",
       },
       es: {
           "提示词优化": "Optimizador de prompts",
@@ -1205,6 +1253,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Sin revisar",
           "检查只读，不改动输入框。": "Solo revisa. No cambia el borrador.",
           "重新检查": "Revisar de nuevo",
+          "编辑模板": "Editar plantilla",
+          "编辑结果": "Editar resultado",
+          "保存修改": "Guardar cambios",
+          "取消编辑": "Cancelar edición",
+          "只改结果，不会动输入框。": "Solo cambia el resultado. El borrador no se toca.",
+          "保真检查：部分原文内容没有出现在结果里": "Comprobación de fidelidad: falta contenido del borrador en el resultado",
+          "可以仍然替换，或先编辑补回。": "Puedes reemplazar igualmente o editarlo para recuperarlo.",
+          "搜索历史": "Buscar en el historial",
+          "没有匹配的记录": "No hay registros coincidentes",
+          "复制填充": "Copiar relleno",
+          "改完变量后可以复制填充结果。": "Rellena las variables y copia el prompt final.",
+          "结果不能为空。": "El resultado no puede estar vacío.",
       },
       fr: {
           "提示词优化": "Optimiseur de prompts",
@@ -1436,6 +1496,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Pas encore vérifié",
           "检查只读，不改动输入框。": "Lecture seule. Le brouillon n'est pas modifié.",
           "重新检查": "Revérifier",
+          "编辑模板": "Modifier le modèle",
+          "编辑结果": "Modifier le résultat",
+          "保存修改": "Enregistrer les modifications",
+          "取消编辑": "Annuler la modification",
+          "只改结果，不会动输入框。": "Seul le résultat change. Le brouillon reste intact.",
+          "保真检查：部分原文内容没有出现在结果里": "Contrôle de fidélité : du contenu du brouillon manque dans le résultat",
+          "可以仍然替换，或先编辑补回。": "Vous pouvez quand même remplacer, ou le modifier pour le rétablir.",
+          "搜索历史": "Rechercher dans l'historique",
+          "没有匹配的记录": "Aucun enregistrement correspondant",
+          "复制填充": "Copier rempli",
+          "改完变量后可以复制填充结果。": "Remplissez les variables puis copiez le prompt final.",
+          "结果不能为空。": "Le résultat ne peut pas être vide.",
       },
       de: {
           "提示词优化": "Prompt-Optimierer",
@@ -1667,6 +1739,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Noch nicht geprüft",
           "检查只读，不改动输入框。": "Nur Prüfung. Der Entwurf bleibt unverändert.",
           "重新检查": "Erneut prüfen",
+          "编辑模板": "Vorlage bearbeiten",
+          "编辑结果": "Ergebnis bearbeiten",
+          "保存修改": "Änderungen speichern",
+          "取消编辑": "Bearbeitung abbrechen",
+          "只改结果，不会动输入框。": "Nur das Ergebnis ändert sich. Der Entwurf bleibt unverändert.",
+          "保真检查：部分原文内容没有出现在结果里": "Treueprüfung: Ein Teil des Entwurfs fehlt im Ergebnis",
+          "可以仍然替换，或先编辑补回。": "Du kannst trotzdem ersetzen oder es vorher wieder einfügen.",
+          "搜索历史": "Verlauf durchsuchen",
+          "没有匹配的记录": "Keine passenden Einträge",
+          "复制填充": "Ausgefüllt kopieren",
+          "改完变量后可以复制填充结果。": "Variablen ausfüllen und den fertigen Prompt kopieren.",
+          "结果不能为空。": "Das Ergebnis darf nicht leer sein.",
       },
       ru: {
           "提示词优化": "Оптимизатор промптов",
@@ -1898,6 +1982,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Ещё не проверено",
           "检查只读，不改动输入框。": "Только проверка. Черновик не меняется.",
           "重新检查": "Проверить снова",
+          "编辑模板": "Изменить шаблон",
+          "编辑结果": "Изменить результат",
+          "保存修改": "Сохранить изменения",
+          "取消编辑": "Отменить правку",
+          "只改结果，不会动输入框。": "Меняется только результат. Черновик не затрагивается.",
+          "保真检查：部分原文内容没有出现在结果里": "Проверка точности: часть черновика отсутствует в результате",
+          "可以仍然替换，或先编辑补回。": "Можно всё равно заменить или сначала вернуть текст.",
+          "搜索历史": "Искать в истории",
+          "没有匹配的记录": "Нет подходящих записей",
+          "复制填充": "Копировать заполненное",
+          "改完变量后可以复制填充结果。": "Заполните переменные и скопируйте готовый промпт.",
+          "结果不能为空。": "Результат не может быть пустым.",
       },
       pt: {
           "提示词优化": "Otimizador de prompts",
@@ -2129,6 +2225,18 @@ window.__ModuleLoader__.load({
           "还没有检查": "Ainda não verificado",
           "检查只读，不改动输入框。": "Apenas verifica. O rascunho não muda.",
           "重新检查": "Verificar novamente",
+          "编辑模板": "Editar modelo",
+          "编辑结果": "Editar resultado",
+          "保存修改": "Salvar alterações",
+          "取消编辑": "Cancelar edição",
+          "只改结果，不会动输入框。": "Apenas o resultado muda. O rascunho não é alterado.",
+          "保真检查：部分原文内容没有出现在结果里": "Verificação de fidelidade: parte do rascunho não está no resultado",
+          "可以仍然替换，或先编辑补回。": "Você pode substituir mesmo assim ou editar para recuperar.",
+          "搜索历史": "Pesquisar no histórico",
+          "没有匹配的记录": "Nenhum registro correspondente",
+          "复制填充": "Copiar preenchido",
+          "改完变量后可以复制填充结果。": "Preencha as variáveis e copie o prompt final.",
+          "结果不能为空。": "O resultado não pode ficar vazio.",
       },
     };
     /* @messages-end */
@@ -2664,6 +2772,22 @@ window.__ModuleLoader__.load({
       return { provider: value.slice(0, at), model: value.slice(at + 1) };
     }
 
+    function readAutoRun() {
+      try {
+        return window.localStorage.getItem(AUTO_KEY) !== "off";
+      } catch {
+        return true;
+      }
+    }
+
+    function writeAutoRun(value) {
+      try {
+        window.localStorage.setItem(AUTO_KEY, value ? "on" : "off");
+      } catch {
+        // A blocked storage write is not worth surfacing.
+      }
+    }
+
     function readPin() {
       try {
         return localStorage.getItem(PIN_KEY) ?? "";
@@ -2858,6 +2982,12 @@ window.__ModuleLoader__.load({
       const [copied, setCopied] = useState("");
       const [resultTab, setResultTab] = useState("result");
       const [showUnchanged, setShowUnchanged] = useState(false);
+      const [fidelity, setFidelity] = useState(null);
+      const [editing, setEditing] = useState(null);
+      const [historyQuery, setHistoryQuery] = useState("");
+      const [pendingEntry, setPendingEntry] = useState(null);
+      const [autoRun, setAutoRun] = useState(readAutoRun);
+      const [varValues, setVarValues] = useState({});
       const [usedSource, setUsedSource] = useState("");
       const [usedTemplateId, setUsedTemplateId] = useState("");
       const [clearArmed, setClearArmed] = useState(false);
@@ -2891,6 +3021,7 @@ window.__ModuleLoader__.load({
       const family = [...templatesForMode(panelCatalog, mode), ...customRows];
       const templateRow = family.find((row) => row.id === templateId) ?? family[0] ?? null;
       const sourceNow = mode === "iterate" ? result || draft : draft;
+      const comparisonSource = usedSource && result ? usedSource : sourceNow;
       const chain = chainOf(store.entries, rootId);
       const cmpEntry = chain.find((entry) => entry.id === cmpId) ?? chain[chain.length - 1] ?? null;
 
@@ -2925,12 +3056,13 @@ window.__ModuleLoader__.load({
         const width = narrow ? window.innerWidth - gutter * 2 : Math.min(760, window.innerWidth - 48);
         const left = narrow ? gutter : Math.max(gutter, Math.min(seat.right - width, window.innerWidth - width - gutter));
         const maxHeight = narrow ? window.innerHeight - gutter * 2 : Math.max(240, Math.min(window.innerHeight * 0.78, top - 16));
+        const undoBottom = narrow ? 176 : Math.max(16, window.innerHeight - top + 20);
         setAnchor(narrow
-          ? { left, top: gutter, bottom: gutter, width, maxHeight, narrow: true }
-          : { left, bottom: Math.max(12, window.innerHeight - top + 8), width, maxHeight, narrow: false });
+          ? { left, top: gutter, bottom: gutter, width, maxHeight, undoBottom, narrow: true }
+          : { left, bottom: Math.max(12, window.innerHeight - top + 8), width, maxHeight, undoBottom, narrow: false });
       }, []);
 
-      const close = useCallback(() => {
+      const close = useCallback((returnFocus = true) => {
         abortRef.current?.abort();
         abortRef.current = null;
         checkRef.current?.abort();
@@ -2938,8 +3070,9 @@ window.__ModuleLoader__.load({
         setOpen(false);
         setMenu(null);
         setReview(false);
+        setEditing(null);
         setStatus((current) => (current === "running" ? "idle" : current));
-        window.setTimeout(() => seatRef.current?.focus({ preventScroll: true }), 0);
+        if (returnFocus) window.setTimeout(() => seatRef.current?.focus({ preventScroll: true }), 0);
       }, []);
 
       const openPanel = useCallback(() => {
@@ -2949,6 +3082,7 @@ window.__ModuleLoader__.load({
         setReview(false);
         setResultTab("result");
         setShowUnchanged(false);
+        setEditing(null);
         setError("");
         setOpen(true);
       }, [open]);
@@ -2997,7 +3131,7 @@ window.__ModuleLoader__.load({
           // Clicking into the composer to edit the draft must not throw away a
           // running rewrite or a pending diff review.
           if (runningRef.current || review) return;
-          close();
+          close(false);
         };
         document.addEventListener("keydown", onKey);
         document.addEventListener("mousedown", onDown);
@@ -3018,6 +3152,33 @@ window.__ModuleLoader__.load({
         return () => window.clearTimeout(id);
       }, [open, anchor]);
 
+      useEffect(() => {
+        const onShortcut = (event) => {
+          if (event.repeat) return;
+          const pressed = (event.altKey && event.code === "KeyO")
+            || (event.ctrlKey && event.shiftKey && event.code === "KeyO");
+          if (!pressed) return;
+          const target = event.target;
+          if (target instanceof Element && target.closest(".po-panel, .po-menu")) return;
+          event.preventDefault();
+          if (open) close();
+          else openPanel();
+        };
+        window.addEventListener("keydown", onShortcut);
+        return () => window.removeEventListener("keydown", onShortcut);
+      }, [open, close, openPanel]);
+
+      useEffect(() => {
+        if (!open || !menu) return undefined;
+        const id = window.setTimeout(() => {
+          const node = document.querySelector(".po-menu");
+          const first = node?.querySelector(".po-menuitem");
+          if (node && first && !node.contains(document.activeElement)) first.focus();
+        }, 30);
+        return () => window.clearTimeout(id);
+      }, [open, menu]);
+
+
       useEffect(() => () => {
         timers.current.forEach((id) => window.clearTimeout(id));
         abortRef.current?.abort();
@@ -3026,7 +3187,7 @@ window.__ModuleLoader__.load({
       }, []);
 
       useEffect(() => {
-        if (!open || view !== "run" || review || !catalog || mode === "iterate") return undefined;
+        if (!open || !autoRun || view !== "run" || review || !catalog || mode === "iterate") return undefined;
         if (!String(draft ?? "").trim()) return undefined;
         if (autoSigRef.current === mode) return undefined;
         const id = window.setTimeout(() => {
@@ -3036,7 +3197,7 @@ window.__ModuleLoader__.load({
           runRef.current?.();
         }, 220);
         return () => window.clearTimeout(id);
-      }, [open, view, review, catalog, mode, draft, templateId]);
+      }, [open, autoRun, view, review, catalog, mode, draft, templateId]);
 
       function recordEntry({ text, sourceText, template, elapsed, model, tokenUsage }) {
         const latest = storeRef.current.entries[0];
@@ -3060,7 +3221,10 @@ window.__ModuleLoader__.load({
         };
         if (!entry.rootId) entry.rootId = entry.id;
         if (storeRef.current.consent === "no") return;
-        if (storeRef.current.consent === "unknown") return;
+        if (storeRef.current.consent === "unknown") {
+          setPendingEntry(entry);
+          return;
+        }
         setStore((previous) => {
           const next = withEntry(previous, entry);
           persist(next);
@@ -3116,6 +3280,9 @@ window.__ModuleLoader__.load({
         setError("");
         setResult("");
         setVars(null);
+        setVarValues({});
+        setFidelity(null);
+        setEditing(null);
         setCheck(null);
         setCheckError("");
         setUsage(null);
@@ -3146,6 +3313,7 @@ window.__ModuleLoader__.load({
           setUsage(final.usage ?? null);
           setElapsedMs(elapsed);
           setResultTab("result");
+          setFidelity(final.fidelity ?? null);
           setStatus("done");
           lastSigRef.current = `${mode}|${picked.id}|${sourceText}`;
           recordEntry({ text, sourceText, template: picked, elapsed, model: final.model, tokenUsage: final.usage });
@@ -3272,8 +3440,28 @@ window.__ModuleLoader__.load({
 
       function accept() {
         if (!result) return;
+        setEditing(null);
         setReview(true);
         setMenu(null);
+      }
+
+      function saveEdit() {
+        if (editing === null) return;
+        const next = editing.trim();
+        if (next.length === 0) {
+          setError(T("结果不能为空。"));
+          return;
+        }
+        setResult(next);
+        setEditing(null);
+        setCheck(null);
+        setCheckError("");
+        setError("");
+      }
+
+      function filledVars() {
+        const templated = typeof vars?.templated === "string" ? vars.templated : "";
+        return templated.replace(/\{\{([a-z0-9_]+)\}\}/gi, (_, name) => varValues[name] ?? "");
       }
 
       /** Every path that overwrites the composer leaves the same undo trail. */
@@ -3297,7 +3485,7 @@ window.__ModuleLoader__.load({
       }
 
       function confirmReplace() {
-        if (!result) return;
+        if (!result || editing !== null) return;
         setVars(null);
         setReview(false);
         commit(result);
@@ -3326,6 +3514,7 @@ window.__ModuleLoader__.load({
             ...(sessionId ? { sessionId } : {}),
           }, controller.signal);
           setVars(payload);
+          setVarValues(Object.fromEntries((payload.variables ?? []).map((variable) => [variable.name, variable.value ?? ""])));
         } catch (failure) {
           if (!controller.signal.aborted) {
             setError(failure instanceof Error ? failure.message : String(failure));
@@ -3388,7 +3577,7 @@ window.__ModuleLoader__.load({
         if (applied === 0) return;
         setResult(next);
         setResultTab("result");
-        setCheck((current) => (current ? { ...current, issues: [], stale: true, applied } : current));
+        setCheck((current) => (current ? { ...current, issues: [], stale: true } : current));
         later(() => runCheck(next), 140);
       }
 
@@ -3432,15 +3621,20 @@ window.__ModuleLoader__.load({
         setMenu(null);
       }
 
-      function grantConsent(entry) {
+      function grantConsent() {
+        const pending = pendingEntry;
         setStore((previous) => {
-          const next = entry ? withEntry({ ...previous, consent: "yes" }, entry) : { ...previous, consent: "yes" };
+          const next = pending
+            ? withEntry({ ...previous, consent: "yes" }, pending)
+            : { ...previous, consent: "yes" };
           persist(next);
           return next;
         });
+        setPendingEntry(null);
       }
 
       function declineConsent() {
+        setPendingEntry(null);
         setStore((previous) => {
           const next = { ...previous, consent: "no" };
           persist(next);
@@ -3501,6 +3695,10 @@ window.__ModuleLoader__.load({
         h("span", null, parsePin(pin) ? modelLabel(panelCatalog, pin) : T("跟随当前模型")),
         h(Icon, { name: "chevronDown", size: 11 }),
       );
+
+      const customSelected = templateRow?.custom
+        ? customs.find((row) => row.id === templateRow.id) ?? null
+        : null;
 
       const head = (() => {
         if (review) {
@@ -3607,6 +3805,7 @@ window.__ModuleLoader__.load({
           h(Icon, { name: "chevronDown", size: 11 }),
         ),
         modelPick,
+        customSelected ? h(IconButton, { name: "edit", label: T("编辑模板"), onClick: () => openEditor(customSelected) }) : null,
         h("div", { className: "po-spacer" }),
       ) : null;
 
@@ -3633,8 +3832,8 @@ window.__ModuleLoader__.load({
         h("span", { className: "po-hint" }, `${T("原稿")} ${countChars(sourceNow)} ${T("字")} · ${T("只改你指出的地方")}`),
       ) : null;
 
-      const resultDiffStats = result ? analyzeChange(sourceNow, result) : null;
-      const resultDiffRows = result ? diffLines(sourceNow, result) : [];
+      const resultDiffStats = result ? analyzeChange(comparisonSource, result) : null;
+      const resultDiffRows = result ? diffLines(comparisonSource, result) : [];
       const resultDiffPairs = pairDiffRows(resultDiffRows);
       const resultMeta = [
         modelUsed ? modelUsed.split("/").slice(1).join("/") || modelUsed : "",
@@ -3664,7 +3863,7 @@ window.__ModuleLoader__.load({
             title: T("换一版"),
             onClick: swapVariant,
           }, h(Icon, { name: "refresh", size: 11 }), h("span", null, `${T("另一版")} ${countChars(alt.text)}`)) : null,
-          result && usedSource && usedSource !== sourceNow
+          result && mode === "user" && usedSource && usedSource !== draft
             ? h("span", { className: "po-chip", "data-tone": "warn" }, T("草稿已更新"))
             : null,
           result && usedTemplateId && usedTemplateId !== (templateRow?.id ?? "")
@@ -3696,7 +3895,7 @@ window.__ModuleLoader__.load({
           resultTabButton("diff", T("差异")),
         ) : null,
         resultTab === "source" && result && !busy
-          ? h("pre", { className: "po-text", "data-muted": "true" }, sourceNow)
+          ? h("pre", { className: "po-text", "data-muted": "true" }, comparisonSource)
           : resultTab === "diff" && result && !busy
             ? h("div", { style: { display: "flex", flexDirection: "column", gap: 10 } },
               h("div", { className: "po-summary" },
@@ -3717,15 +3916,25 @@ window.__ModuleLoader__.load({
               disabled: typeof vars.templated !== "string",
               onClick: applyTemplated,
             }, T("写回模板")),
+            h(Button, {
+              variant: "ghost",
+              disabled: typeof filledVars() !== "string" || filledVars().length === 0,
+              onClick: () => copy(filledVars(), "vars"),
+            }, T(copied === "vars" ? "已复制" : "复制填充")),
           ),
           h("div", { className: "po-chips" },
             (vars.variables ?? []).map((variable) => h("span", { key: variable.name, className: "po-varchip" },
               h("code", null, `{{${variable.name}}}`),
-              h("em", null, variable.value),
+              h("input", {
+                className: "po-varinput",
+                value: varValues[variable.name] ?? "",
+                placeholder: variable.value,
+                onChange: (event) => setVarValues((current) => ({ ...current, [variable.name]: event.target.value })),
+              }),
             )),
           ),
           h("p", { className: "po-note" },
-            vars.templatedError ? vars.templatedError : T("写回后仍可继续编辑")),
+            vars.templatedError ? vars.templatedError : T("改完变量后可以复制填充结果。")),
         ) : null,
       ) : null;
 
@@ -3845,7 +4054,13 @@ window.__ModuleLoader__.load({
         emptyState,
       );
 
-      const historyRows = store.entries.map((entry) => {
+      const historyQueryText = historyQuery.trim().toLowerCase();
+      const historyEntries = store.entries.filter((entry) => {
+        if (historyQueryText.length === 0) return true;
+        return [entry.input, entry.output, entry.template, entry.templateId]
+          .some((value) => String(value ?? "").toLowerCase().includes(historyQueryText));
+      });
+      const historyRows = historyEntries.map((entry) => {
         const version = chainOf(store.entries, entry.rootId).findIndex((row) => row.id === entry.id) + 1;
         const expanded = openId === entry.id;
         const delta = countChars(entry.output) - countChars(entry.input);
@@ -3883,6 +4098,19 @@ window.__ModuleLoader__.load({
       });
 
       const historyView = h("div", { className: "po-body" },
+        h("label", { className: "po-setting" },
+          h("input", {
+            type: "checkbox",
+            checked: autoRun,
+            onChange: (event) => {
+              const next = event.target.checked;
+              setAutoRun(next);
+              writeAutoRun(next);
+            },
+          }),
+          h("span", null, T("打开后自动改写")),
+          h("span", { className: "po-hint" }, T("关闭后打开面板不会自动调用模型。")),
+        ),
         store.consent === "unknown"
           ? h("div", { className: "po-empty" },
             h(Icon, { name: "clock", size: 28 }),
@@ -3890,14 +4118,14 @@ window.__ModuleLoader__.load({
             h("p", null, T("记录只留在这台电脑，不会上传。")),
             h("div", { className: "po-hactions" },
               h(Button, { onClick: declineConsent }, T("不保留")),
-              h(Button, { variant: "primary", onClick: () => grantConsent(null) }, T("保留")),
+              h(Button, { variant: "primary", onClick: () => grantConsent() }, T("保留")),
             ),
           )
           : store.consent === "no"
             ? h("div", { className: "po-empty" },
               h(Icon, { name: "clock", size: 28 }),
               h("strong", null, T("历史记录已关闭，可随时重新开启。")),
-              h(Button, { onClick: () => grantConsent(null) }, T("开启历史")),
+              h(Button, { onClick: () => grantConsent() }, T("开启历史")),
             )
             : store.entries.length === 0
               ? h("div", { className: "po-empty" },
@@ -3905,7 +4133,18 @@ window.__ModuleLoader__.load({
                 h("strong", null, T("还没有记录")),
                 h("p", null, T("每完成一次优化，这里会留一份。")),
               )
-              : h("div", { className: "po-history" }, historyRows),
+              : h("div", { style: { display: "flex", flexDirection: "column", gap: 10 } },
+                h("input", {
+                  className: "po-input",
+                  style: { minHeight: 34, maxHeight: 34 },
+                  value: historyQuery,
+                  placeholder: T("搜索历史"),
+                  onChange: (event) => setHistoryQuery(event.target.value),
+                }),
+                historyEntries.length > 0
+                  ? h("div", { className: "po-history" }, historyRows)
+                  : h("p", { className: "po-note" }, T("没有匹配的记录")),
+              ),
       );
 
       const compareView = cmpEntry ? h("div", { className: "po-body" },
@@ -3988,7 +4227,7 @@ window.__ModuleLoader__.load({
               className: "po-tab",
               "aria-selected": editForm.mode === "iterate" ? "true" : "false",
               onClick: () => setEditForm((form) => ({ ...form, mode: "iterate" })),
-            }, T("迭代优化")),
+            }, T("继续修改")),
           ),
         ),
         h("div", { style: { display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" } },
@@ -4014,31 +4253,60 @@ window.__ModuleLoader__.load({
       ) : null;
 
       const reviewStats = analyzeChange(draft, result);
-      const reviewRows = result ? collapseDiff(diffLines(draft, result), 3) : [];
+      const reviewAllRows = result ? diffLines(draft, result) : [];
+      const reviewRows = showUnchanged ? reviewAllRows : collapseDiff(reviewAllRows, 3);
       const reviewPairs = pairDiffRows(reviewRows);
-      const reviewView = h("div", { className: "po-body" },
-        result
-          ? h("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
-            h("div", { className: "po-summary" },
-              h("span", null, `+${reviewStats.added}`),
-              h("span", null, `−${reviewStats.removed}`),
-              h("span", null, `${reviewStats.beforeChars} → ${reviewStats.afterChars} ${T("字")}`),
-              h("div", { className: "po-seg", role: "tablist" },
-                h("button", {
-                  type: "button", role: "tab", className: "po-vtab",
-                  "aria-selected": !showUnchanged ? "true" : "false",
-                  onClick: () => setShowUnchanged(false),
-                }, T("只看改动")),
-                h("button", {
-                  type: "button", role: "tab", className: "po-vtab",
-                  "aria-selected": showUnchanged ? "true" : "false",
-                  onClick: () => setShowUnchanged(true),
-                }, T("显示全文")),
-              ),
+      const fidelityBanner = fidelity && !fidelity.ok
+        ? h("div", { className: "po-banner", "data-tone": "warn", role: "status" },
+          h(Icon, { name: "alert", size: 14 }),
+          h("div", { className: "po-fidelity" },
+            h("strong", null, T("保真检查：部分原文内容没有出现在结果里")),
+            h("div", { className: "po-chips" },
+              fidelity.missing.map((row, index) => h("span", {
+                key: `${row.kind}-${index}`,
+                className: "po-chip",
+                "data-tone": "warn",
+              }, row.value)),
             ),
-            h("div", { className: "po-diff" }, renderDiffRows(reviewRows, reviewPairs, showUnchanged, "review", T("行未显示"))),
+            h("span", { className: "po-hint" }, T("可以仍然替换，或先编辑补回。")),
+          ))
+        : null;
+      const reviewSummary = h("div", { className: "po-summary" },
+        h("span", null, `+${reviewStats.added}`),
+        h("span", null, `−${reviewStats.removed}`),
+        h("span", null, `${reviewStats.beforeChars} → ${reviewStats.afterChars} ${T("字")}`),
+        h("div", { className: "po-seg", role: "tablist" },
+          h("button", {
+            type: "button", role: "tab", className: "po-vtab",
+            "aria-selected": !showUnchanged ? "true" : "false",
+            onClick: () => setShowUnchanged(false),
+          }, T("只看改动")),
+          h("button", {
+            type: "button", role: "tab", className: "po-vtab",
+            "aria-selected": showUnchanged ? "true" : "false",
+            onClick: () => setShowUnchanged(true),
+          }, T("显示全文")),
+        ),
+      );
+      const reviewView = h("div", { className: "po-body" },
+        editing !== null
+          ? h("div", { className: "po-field" },
+            h("label", { className: "po-label" }, T("编辑结果")),
+            h("textarea", {
+              className: "po-input po-editarea",
+              value: editing,
+              autoFocus: true,
+              onChange: (event) => setEditing(event.target.value),
+            }),
+            h("span", { className: "po-hint" }, T("只改结果，不会动输入框。")),
           )
-          : h("div", { className: "po-empty" }, h("strong", null, T("草稿为空"))),
+          : result
+            ? h("div", { style: { display: "flex", flexDirection: "column", gap: 12 } },
+              fidelityBanner,
+              reviewSummary,
+              h("div", { className: "po-diff" }, renderDiffRows(reviewRows, reviewPairs, showUnchanged, "review", T("行未显示"))),
+            )
+            : h("div", { className: "po-empty" }, h("strong", null, T("草稿为空"))),
       );
 
       const footer = view === "check"
@@ -4057,25 +4325,33 @@ window.__ModuleLoader__.load({
                 : h(Button, { variant: "primary", onClick: () => runCheck(), icon: "check" }, T("开始检查")),
         )
         : view === "run" && review
-          ? h("div", { className: "po-foot" },
-            h("span", { className: "po-hint" }, T("替换后 9 秒内可撤销")),
-            h("div", { className: "po-spacer" }),
-            h(Button, { variant: "ghost", onClick: () => setReview(false) }, T("取消")),
-            h(Button, { variant: "primary", onClick: confirmReplace }, T("确认替换")),
-          )
+          ? editing !== null
+            ? h("div", { className: "po-foot" },
+              h("span", { className: "po-hint" }, T("只改结果，不会动输入框。")),
+              h("div", { className: "po-spacer" }),
+              h(Button, { variant: "ghost", onClick: () => setEditing(null) }, T("取消编辑")),
+              h(Button, { variant: "primary", onClick: saveEdit }, T("保存修改")),
+            )
+            : h("div", { className: "po-foot" },
+              h("span", { className: "po-hint" }, T("替换后 9 秒内可撤销")),
+              h("div", { className: "po-spacer" }),
+              h(Button, { variant: "ghost", onClick: () => setEditing(result) }, T("编辑结果")),
+              h(Button, { variant: "ghost", onClick: () => setReview(false) }, T("取消")),
+              h(Button, { variant: "primary", onClick: confirmReplace }, T("确认替换")),
+            )
           : view === "run"
             ? h("div", { className: "po-foot" },
               busy
                 ? h("span", { className: "po-hint" }, T("生成中"))
                 : result
                   ? h("span", { className: "po-hint" }, T("替换后 9 秒内可撤销"))
-                  : h("span", { className: "po-meta" }, T("在输入框写点内容，打开后会自动优化")),
+                  : autoRun
+                    ? h("span", { className: "po-meta" }, T("在输入框写点内容，打开后会自动优化"))
+                    : h(Button, { variant: "primary", onClick: run, icon: "spark" }, T("开始改写")),
               h("div", { className: "po-spacer" }),
               busy
                 ? h(Button, { onClick: () => abortRef.current?.abort(), icon: "stop" }, T("停止"))
-                : status === "error"
-                  ? h(Button, { onClick: run, icon: "refresh" }, T("重试"))
-                  : result
+                : result
                     ? h("div", { style: { display: "flex", gap: 8 } },
                       mode === "iterate"
                         ? [
@@ -4091,8 +4367,13 @@ window.__ModuleLoader__.load({
                             h(Button, { key: "again", variant: "ghost", onClick: run, icon: "refresh", title: T("换一版") }, T("换一版")),
                             h(Button, { key: "accept", variant: "primary", onClick: accept, icon: "arrowRight" }, T("替换草稿")),
                           ],
+                      status === "error"
+                        ? h(Button, { key: "retry", variant: "ghost", onClick: run, icon: "refresh" }, T("重试"))
+                        : null,
                     )
-                    : null,
+                    : status === "error"
+                      ? h(Button, { onClick: run, icon: "refresh" }, T("重试"))
+                      : null,
             )
             : view === "compare" && cmpEntry
               ? h("div", { className: "po-foot" },
@@ -4150,6 +4431,26 @@ window.__ModuleLoader__.load({
           "data-window-drag-exclude": "",
           style: { left: menu.left, width: menu.width, ...(menu.top !== undefined ? { top: menu.top } : { bottom: menu.bottom }) },
           role: "menu",
+          onKeyDown: (event) => {
+            const items = Array.from(event.currentTarget.querySelectorAll(".po-menuitem"));
+            if (items.length === 0) return;
+            const at = items.indexOf(document.activeElement);
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              const step = event.key === "ArrowDown" ? 1 : -1;
+              const next = at < 0 ? (step > 0 ? 0 : items.length - 1) : (at + step + items.length) % items.length;
+              items[next].focus();
+            } else if (event.key === "Home") {
+              event.preventDefault();
+              items[0].focus();
+            } else if (event.key === "End") {
+              event.preventDefault();
+              items[items.length - 1].focus();
+            } else if (event.key === "Escape") {
+              event.stopPropagation();
+              setMenu(null);
+            }
+          },
         }, (() => {
           if (menu.name === "model") {
             const items = [menuRow({
@@ -4234,6 +4535,7 @@ window.__ModuleLoader__.load({
           className: "po-seat",
           "data-open": open ? "true" : "false",
           "aria-haspopup": "dialog",
+          title: T("打开提示词优化（Alt+O）"),
           onMouseDown: (event) => event.preventDefault(),
           onClick: () => (open ? close() : openPanel()),
         },
@@ -4246,7 +4548,7 @@ window.__ModuleLoader__.load({
           ? createPortal(h("div", {
             className: "po-undo",
             role: "status",
-            style: anchor ? { bottom: Math.max(16, anchor.bottom + 12) } : undefined,
+            style: anchor ? { bottom: anchor.undoBottom ?? Math.max(16, anchor.bottom + 12) } : undefined,
           },
             h("div", { className: "po-undo-main" },
               h("span", null, T("已替换草稿 · 9 秒内可撤销")),

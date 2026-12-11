@@ -9,6 +9,7 @@
  */
 
 import { buildCatalog, currentModel } from "./catalog.js";
+import { auditFidelity } from "./fidelity.js";
 import { buildCustomPrompt, buildExtractionPrompt, buildPrompt, buildReviewPrompt } from "./prompts.js";
 import { applyVariables, parseVariables, stripFence } from "./placeholders.js";
 import { normalizeReview, parseReviewJson } from "./review.js";
@@ -416,29 +417,45 @@ export function apply(ctx) {
       });
       res.flushHeaders?.();
 
+      let emittedDeltas = 0;
       const emit = (payload) => {
+        if (payload?.type === "delta") emittedDeltas += 1;
         if (res.destroyed || res.writableEnded) return;
         res.write(`${JSON.stringify(payload)}\n`);
       };
 
+      const attemptModel = () => callModel(ctx, route, {
+        system,
+        user,
+        maxTokens: MAX_TOKENS,
+        sessionId: request.sessionId,
+        signal: controller.signal,
+        emit,
+      });
+
       let result;
       try {
-        result = await callModel(ctx, route, {
-          system,
-          user,
-          maxTokens: MAX_TOKENS,
-          sessionId: request.sessionId,
-          signal: controller.signal,
-          emit,
-        });
+        result = await attemptModel();
       } catch (error) {
         if (controller.signal.aborted) {
           res.end();
           return;
         }
-        emit({ type: "error", message: `模型调用失败：${error instanceof Error ? error.message : String(error)}` });
-        res.end();
-        return;
+        // A retry would duplicate already-streamed text, so only retry when the
+        // first attempt failed before producing a delta.
+        if (emittedDeltas === 0) {
+          try {
+            result = await attemptModel();
+          } catch (retryError) {
+            emit({ type: "error", message: `模型调用失败（已重试一次）：${retryError instanceof Error ? retryError.message : String(retryError)}` });
+            res.end();
+            return;
+          }
+        } else {
+          emit({ type: "error", message: `模型调用失败：${error instanceof Error ? error.message : String(error)}` });
+          res.end();
+          return;
+        }
       }
 
       if (controller.signal.aborted) {
@@ -463,12 +480,16 @@ export function apply(ctx) {
         return;
       }
 
+      const fidelitySource = request.mode === "iterate" && request.lastOptimizedPrompt
+        ? request.lastOptimizedPrompt
+        : request.targetPrompt;
       emit({
         type: "done",
         text,
         model: `${route.provider}/${route.model}`,
         truncated: result.finish?.kind === "max-tokens",
         usage: usagePayload(result.usage),
+        fidelity: auditFidelity(fidelitySource, text),
       });
       res.end();
     }),
