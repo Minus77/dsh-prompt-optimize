@@ -226,7 +226,7 @@ window.__ModuleLoader__.load({
 .po-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 .po-input.po-editarea{min-height:320px;font-family:inherit;font-size:14px;line-height:1.8;resize:vertical}
 @media (max-width:640px){.po-panel{border-radius:12px}.po-head{padding:0 8px 0 14px}.po-context{padding:8px 14px}.po-body{padding:14px 14px 18px}.po-foot{padding:10px 14px}.po-scoreboard{gap:14px}.po-ring{width:86px;height:86px}.po-ring svg{width:86px;height:86px}.po-dims{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.po-cols{grid-template-columns:1fr}.po-diff{font-size:12.5px}.po-row{grid-template-columns:24px minmax(0,1fr)}}
-@media (prefers-reduced-motion:reduce){.po-panel,.po-menu,.po-toast,.po-undo{animation:none}.po-dot,.po-caret{animation:none}.po-undo-bar{animation:none;transform:scaleX(1);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.po-panel,.po-menu,.po-undo{animation:none}.po-dot,.po-caret{animation:none}.po-undo-bar{animation:none;transform:scaleX(1);opacity:.35}}
 `;
 
     function ensureStyle() {
@@ -536,6 +536,10 @@ window.__ModuleLoader__.load({
           "复制填充": "复制填充",
           "改完变量后可以复制填充结果。": "改完变量后可以复制填充结果。",
           "结果不能为空。": "结果不能为空。",
+          "打开后自动改写": "打开后自动改写",
+          "关闭后打开面板不会自动调用模型。": "关闭后打开面板不会自动调用模型。",
+          "开始改写": "开始改写",
+          "打开提示词优化（Alt+O）": "打开提示词优化（Alt+O）",
       },
       en: {
           "提示词优化": "Prompt optimizer",
@@ -779,6 +783,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Copy filled",
           "改完变量后可以复制填充结果。": "Fill the variables, then copy the finished prompt.",
           "结果不能为空。": "The result cannot be empty.",
+          "打开后自动改写": "Turn on auto-rewrite",
+          "关闭后打开面板不会自动调用模型。": "When off, opening the panel will not call the model.",
+          "开始改写": "Start rewrite",
+          "打开提示词优化（Alt+O）": "Open prompt optimizer (Alt+O)",
       },
       ja: {
           "提示词优化": "プロンプト最適化",
@@ -1022,6 +1030,10 @@ window.__ModuleLoader__.load({
           "复制填充": "埋め込みをコピー",
           "改完变量后可以复制填充结果。": "変数を埋めると完成したプロンプトをコピーできます。",
           "结果不能为空。": "結果は空にできません。",
+          "打开后自动改写": "開いたら自動改写",
+          "关闭后打开面板不会自动调用模型。": "オフのときはパネルを開いてもモデルを呼びません。",
+          "开始改写": "改写を開始",
+          "打开提示词优化（Alt+O）": "プロンプト最適化を開く（Alt+O）",
       },
       es: {
           "提示词优化": "Optimizador de prompts",
@@ -1265,6 +1277,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Copiar relleno",
           "改完变量后可以复制填充结果。": "Rellena las variables y copia el prompt final.",
           "结果不能为空。": "El resultado no puede estar vacío.",
+          "打开后自动改写": "Activar reescritura automática",
+          "关闭后打开面板不会自动调用模型。": "Si está desactivado, abrir el panel no llama al modelo.",
+          "开始改写": "Iniciar reescritura",
+          "打开提示词优化（Alt+O）": "Abrir optimizador de prompt (Alt+O)",
       },
       fr: {
           "提示词优化": "Optimiseur de prompts",
@@ -1508,6 +1524,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Copier rempli",
           "改完变量后可以复制填充结果。": "Remplissez les variables puis copiez le prompt final.",
           "结果不能为空。": "Le résultat ne peut pas être vide.",
+          "打开后自动改写": "Activer la réécriture automatique",
+          "关闭后打开面板不会自动调用模型。": "Désactivé, ouvrir le panneau n'appelle pas le modèle.",
+          "开始改写": "Lancer la réécriture",
+          "打开提示词优化（Alt+O）": "Ouvrir l'optimiseur de prompt (Alt+O)",
       },
       de: {
           "提示词优化": "Prompt-Optimierer",
@@ -1751,6 +1771,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Ausgefüllt kopieren",
           "改完变量后可以复制填充结果。": "Variablen ausfüllen und den fertigen Prompt kopieren.",
           "结果不能为空。": "Das Ergebnis darf nicht leer sein.",
+          "打开后自动改写": "Automatisches Umschreiben",
+          "关闭后打开面板不会自动调用模型。": "Wenn aus, ruft das Öffnen des Panels kein Modell auf.",
+          "开始改写": "Umschreiben starten",
+          "打开提示词优化（Alt+O）": "Prompt-Optimierer öffnen (Alt+O)",
       },
       ru: {
           "提示词优化": "Оптимизатор промптов",
@@ -1994,6 +2018,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Копировать заполненное",
           "改完变量后可以复制填充结果。": "Заполните переменные и скопируйте готовый промпт.",
           "结果不能为空。": "Результат не может быть пустым.",
+          "打开后自动改写": "Автоматическое улучшение",
+          "关闭后打开面板不会自动调用模型。": "Если выключено, открытие панели не вызывает модель.",
+          "开始改写": "Начать улучшение",
+          "打开提示词优化（Alt+O）": "Открыть оптимизатор промпта (Alt+O)",
       },
       pt: {
           "提示词优化": "Otimizador de prompts",
@@ -2237,6 +2265,10 @@ window.__ModuleLoader__.load({
           "复制填充": "Copiar preenchido",
           "改完变量后可以复制填充结果。": "Preencha as variáveis e copie o prompt final.",
           "结果不能为空。": "O resultado não pode ficar vazio.",
+          "打开后自动改写": "Reescrita automática",
+          "关闭后打开面板不会自动调用模型。": "Quando desativado, abrir o painel não chama o modelo.",
+          "开始改写": "Iniciar reescrita",
+          "打开提示词优化（Alt+O）": "Abrir otimizador de prompt (Alt+O)",
       },
     };
     /* @messages-end */
@@ -2554,6 +2586,7 @@ window.__ModuleLoader__.load({
         output: raw.output,
         usage: raw.usage && typeof raw.usage === "object" ? raw.usage : null,
         elapsedMs: typeof raw.elapsedMs === "number" ? raw.elapsedMs : 0,
+        score: typeof raw.score === "number" ? raw.score : null,
       };
     }
 
@@ -3022,6 +3055,7 @@ window.__ModuleLoader__.load({
       const templateRow = family.find((row) => row.id === templateId) ?? family[0] ?? null;
       const sourceNow = mode === "iterate" ? result || draft : draft;
       const comparisonSource = usedSource && result ? usedSource : sourceNow;
+      const reviewBase = mode === "iterate" ? comparisonSource : draft;
       const chain = chainOf(store.entries, rootId);
       const cmpEntry = chain.find((entry) => entry.id === cmpId) ?? chain[chain.length - 1] ?? null;
 
@@ -3227,6 +3261,20 @@ window.__ModuleLoader__.load({
         }
         setStore((previous) => {
           const next = withEntry(previous, entry);
+          persist(next);
+          return next;
+        });
+      }
+
+      function recordScore(score) {
+        if (typeof score !== "number" || !result) return;
+        const output = clip(result);
+        setStore((previous) => {
+          const at = previous.entries.findIndex((entry) => entry.output === output);
+          if (at < 0) return previous;
+          const entries = previous.entries.slice();
+          entries[at] = { ...entries[at], score };
+          const next = { ...previous, entries };
           persist(next);
           return next;
         });
@@ -3540,6 +3588,7 @@ window.__ModuleLoader__.load({
             ...(sessionId ? { sessionId } : {}),
           }, controller.signal);
           setCheck(payload);
+          recordScore(payload.score);
         } catch (failure) {
           if (!controller.signal.aborted) {
             setCheckError(failure instanceof Error ? failure.message : String(failure));
@@ -3706,7 +3755,7 @@ window.__ModuleLoader__.load({
             h(IconButton, { name: "chevronLeft", label: T("返回"), onClick: () => setReview(false) }),
             h("div", { className: "po-title" }, h("span", null, T("审阅改动"))),
             h("span", { className: "po-status" },
-              h("span", null, `+${analyzeChange(draft, result).added} −${analyzeChange(draft, result).removed}`)),
+              h("span", null, `+${analyzeChange(reviewBase, result).added} −${analyzeChange(reviewBase, result).removed}`)),
             h("div", { className: "po-spacer" }),
             h(IconButton, { name: "x", label: T("关闭"), onClick: close }),
           );
@@ -4075,6 +4124,7 @@ window.__ModuleLoader__.load({
                 h("span", null, timeLabel(entry.at, T)),
                 h("span", null, "·"),
                 h("span", null, T(entry.template || entry.templateId)),
+                entry.score ? h("span", { className: "po-chip" }, `${entry.score} / 100`) : null,
                 h("span", { className: "po-spacer" }),
                 h("span", null, `${delta >= 0 ? "+" : ""}${delta} ${T("字")}`),
               ),
@@ -4252,8 +4302,8 @@ window.__ModuleLoader__.load({
         h("p", { className: "po-note" }, T("自定义模板只保存在这台浏览器里，不会上传。")),
       ) : null;
 
-      const reviewStats = analyzeChange(draft, result);
-      const reviewAllRows = result ? diffLines(draft, result) : [];
+      const reviewStats = analyzeChange(reviewBase, result);
+      const reviewAllRows = result ? diffLines(reviewBase, result) : [];
       const reviewRows = showUnchanged ? reviewAllRows : collapseDiff(reviewAllRows, 3);
       const reviewPairs = pairDiffRows(reviewRows);
       const fidelityBanner = fidelity && !fidelity.ok

@@ -24,17 +24,23 @@ Most prompts that "don't work" are not a model problem — they are a draft prob
 
 | Capability | Detail |
 | --- | --- |
-| Auto rewrite | Opening the panel runs once automatically; rerun after the draft changes |
+| Auto rewrite | Runs once when the panel opens; rerun with another take after editing, or turn auto-run off in history |
 | Streaming | Text arrives incrementally, can be stopped, never blocks the composer |
-| Line diff | `-` / `+` rows before replacing, unchanged runs collapsed |
+| Line diff | `-` / `+` rows with a change summary and word-level highlights; changes only by default, full text on demand |
+| Result views | Result / source / diff in one panel |
+| Review editing | Edit the result before replacing; the diff is recalculated after saving |
 | 9-second undo | Undo bar after replacing, expires on its own |
 | History | Last 50 runs, grouped into version chains, replay / compare / delete |
 | Compare | Two columns plus a local, line-level structure summary |
 | Placeholders | Extract up to 5 reusable fragments into `{{snake_case}}` variables |
-| Checkup | Scores clarity, context, format, constraints, examples and robustness, then lists fixes you can apply in one click |
+| Checkup | Scores clarity, context, format, constraints, examples and robustness; apply one fix or all, then re-score automatically |
 | Another take | Keeps the previous result behind a chip so you can flip between two versions |
 | Templates | 15 built-ins grouped as basic / structure / examples / reasoning / engineering / writing / iterate |
-| Custom templates | Write your own rewrite instruction, save it in this browser, import and export as JSON |
+| Custom templates | Write your own rewrite instruction, save it in this browser, edit or delete it, import and export as JSON |
+| Fidelity check | Numbers, dates, URLs, quoted spans and identifiers that disappeared from the draft are listed before you replace |
+| History search | Search history; turn auto-run off from the history view |
+| Score history | Checkup scores are stored with each history entry so versions can be compared |
+| Shortcut | `Alt+O` or `Ctrl+Shift+O` opens or closes the panel |
 | Model pin | Follow the session model, or pin one for this panel only |
 | Eight-language UI | Follows the app locale automatically (中文, English, 日本語, Español, Français, Deutsch, Русский, Português) |
 | Privacy | History off by default; when on, it stays in `localStorage` |
@@ -57,8 +63,8 @@ That pulls the published package ([npm](https://www.npmjs.com/package/@minus77/d
 ```bash
 git clone https://github.com/Minus77/dsh-prompt-optimize.git
 cd dsh-prompt-optimize
-npm pack          # produces minus77-dsh-prompt-optimize-0.4.0.tgz
-dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.4.0.tgz
+npm pack          # produces minus77-dsh-prompt-optimize-0.7.0.tgz
+dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.7.0.tgz
 ```
 
 </details>
@@ -88,7 +94,7 @@ Restart that profile (`dsh --profile <profile>`); the "Prompt optimizer" seat ap
 ### Local development
 
 ```bash
-npm test                                   # 21 unit tests, no network
+npm test                                   # 59 unit tests, no network
 dsh plugin --profile dev add file:$PWD     # symlinked; restart to pick up edits
 ```
 

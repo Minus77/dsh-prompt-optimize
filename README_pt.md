@@ -57,8 +57,8 @@ Isso baixa o pacote publicado ([npm](https://www.npmjs.com/package/@minus77/dsh-
 ```bash
 git clone https://github.com/Minus77/dsh-prompt-optimize.git
 cd dsh-prompt-optimize
-npm pack          # produces minus77-dsh-prompt-optimize-0.4.0.tgz
-dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.4.0.tgz
+npm pack          # produces minus77-dsh-prompt-optimize-0.7.0.tgz
+dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.7.0.tgz
 ```
 
 </details>
@@ -88,7 +88,7 @@ Reinicie esse perfil (`dsh --profile <profile>`); o botão "Prompt optimizer" ap
 ### Desenvolvimento local
 
 ```bash
-npm test                                   # 21 unit tests, no network
+npm test                                   # 59 unit tests, no network
 dsh plugin --profile dev add file:$PWD     # symlinked; restart to pick up edits
 ```
 
