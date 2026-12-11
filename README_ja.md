@@ -85,7 +85,7 @@ dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.7.0.tgz
 ### ローカル開発
 
 ```bash
-npm test                                   # 32 unit tests, no network
+npm test                                   # 59 unit tests, no network
 dsh plugin --profile dev add file:$PWD     # symlinked; restart to pick up edits
 ```
 

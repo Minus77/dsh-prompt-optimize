@@ -88,7 +88,7 @@ Redémarrez ce profil (`dsh --profile <profile>`) ; le bouton « Prompt optimize
 ### Développement local
 
 ```bash
-npm test                                   # 32 unit tests, no network
+npm test                                   # 59 unit tests, no network
 dsh plugin --profile dev add file:$PWD     # symlinked; restart to pick up edits
 ```
 

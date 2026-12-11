@@ -94,7 +94,7 @@ dsh plugin --profile web add file:$PWD/minus77-dsh-prompt-optimize-0.7.0.tgz
 ### 本地开发
 
 ```bash
-npm test                                   # 32 个单元测试，无需网络
+npm test                                   # 59 个单元测试，无需网络
 dsh plugin --profile dev add file:$PWD     # 软链当前目录，改完重启即可
 ```
 
